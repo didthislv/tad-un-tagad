@@ -218,14 +218,22 @@
         .loading-dots span{width:4px;height:4px;border-radius:50%;background:var(--accent-2);animation:loadDot 1.4s ease-in-out infinite}
         .loading-dots span:nth-child(2){animation-delay:0.2s}.loading-dots span:nth-child(3){animation-delay:0.4s}
         @keyframes loadDot{0%,80%,100%{opacity:0.2;transform:scale(0.8)}40%{opacity:1;transform:scale(1.2)}}
+
+        .save-modal{max-width:360px;text-align:center}
+        .save-options{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+        .save-option{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);color:var(--text-primary);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;transition:all 0.25s ease;touch-action:manipulation}
+        .save-option:hover{border-color:var(--accent-1);box-shadow:0 0 12px var(--accent-glow)}
+        .save-option:active{transform:scale(0.97)}
+        .save-option .so-icon{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:var(--pill-bg);display:flex;align-items:center;justify-content:center;gap:2px}
+        .save-option .so-icon span{display:block;border-radius:2px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3))}
+        .so-icon.side span{width:12px;height:18px}
+        .so-icon.stack{flex-direction:column}.so-icon.stack span{width:20px;height:8px}
+        .so-icon.single span{width:20px;height:20px;background:var(--accent-3)}
+        .save-option .so-text{display:flex;flex-direction:column;gap:2px}
+        .save-option .so-title{font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600}
+        .save-option .so-desc{font-size:0.65rem;color:var(--text-muted)}
         canvas{display:none}#download-link{display:none}
-        
-        @media(max-width:768px){
-            .action-buttons{flex-direction:row;flex-wrap:wrap}
-            .btn{width:100%;justify-content:center}
-            #saveThenBtn, #saveNowBtn{width:calc(50% - 3px)}
-        }
-        
+        @media(max-width:768px){.action-buttons{flex-direction:column}.btn{width:100%;justify-content:center}}
         .camera-container,.controls-panel{animation:slideUp 0.5s cubic-bezier(0.4,0,0.2,1)}
         @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
     </style>
@@ -241,7 +249,10 @@
             
             <div class="info-modal-logo">
                 <svg viewBox="80 185 452 490" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,429.458 c 0,47.264 38.365,85.629 85.629,85.629 47.264,0 85.629,-38.365 85.629,-85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 163.392,429.458 c 0,78.774 63.936,142.715 142.715,142.715 32.116,0 61.765,-10.627 85.619,-28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 220.478,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,315.286 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,248.684 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,191.598 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,248.684 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,191.598 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,191.598 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,248.684 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 c 47.264,0 85.629,-38.365 85.629,-85.629 0,-47.264 -38.365,-85.629 -85.629,-85.629 -43.44,0 -85.629,38.365 -85.629,85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 448.822,429.458 c 0,-78.774 -63.941,-142.715 -142.715,-142.715 -32.116,0 -61.765,10.627 -85.624,28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,543.63 v 66.597"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,610.227 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 87.274,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,667.313 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,610.227 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,610.227 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 315.618,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 296.591,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,667.313 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 524.935,667.313 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,610.227 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,286.743 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 v 57.086"/><path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="3.36" d="m 281.937,567.365 c -18.693,-3.298 -39.337,-11.862 -55.874,-23.176 -10.335,-7.072 -27.732,-24.506 -34.916,-34.991 -8.344,-12.179 -16.814,-30.622 -20.73,-45.14 l -3.399,-12.6 -0.313,-101.571 c -0.22,-71.234 -0.659,-101.988 -1.472,-102.967 -0.915,-1.103 -8.949,-1.396 -38.277,-1.396 H 89.839 v -25.542 -25.542 h 102.169 102.169 v 25.542 25.542 h -37.119 c -30.522,0 -37.338,0.265 -38.355,1.49 -0.925,1.115 -1.153,25.992 -0.904,98.71 0.332,97.089 0.336,97.231 2.727,105.734 10.136,36.043 37.497,60.074 74.57,65.495 l 8.659,1.266 v 25.42 25.42 l -6.652,-0.096 c -3.658,-0.053 -10.483,-0.772 -15.166,-1.598 z"/><path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="2.21" d="m 318.654,638.767 v -26.074 h 37.781 37.781 v -96.36 c 0,-83.766 -0.221,-97.432 -1.686,-104.563 -7.673,-37.337 -38.947,-65.842 -76.803,-70.006 l -6.652,-0.732 v -25.99 -25.99 l 6.652,0.663 c 3.658,0.364 10.662,1.373 15.564,2.24 53.265,9.431 96.881,50.153 110.277,102.96 4.487,17.686 4.797,25.72 4.797,124.08 v 93.697 h 37.781 37.781 v 26.074 26.074 H 420.291 318.654 Z"/></svg>
+                    <path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,429.458 c 0,47.264 38.365,85.629 85.629,85.629 47.264,0 85.629,-38.365 85.629,-85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 163.392,429.458 c 0,78.774 63.936,142.715 142.715,142.715 32.116,0 61.765,-10.627 85.619,-28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 220.478,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,315.286 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,248.684 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,191.598 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,248.684 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,191.598 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,191.598 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,248.684 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 c 47.264,0 85.629,-38.365 85.629,-85.629 0,-47.264 -38.365,-85.629 -85.629,-85.629 -43.44,0 -85.629,38.365 -85.629,85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 448.822,429.458 c 0,-78.774 -63.941,-142.715 -142.715,-142.715 -32.116,0 -61.765,10.627 -85.624,28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,543.63 v 66.597"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,610.227 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 87.274,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,667.313 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,610.227 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,610.227 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 315.618,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 296.591,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,667.313 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 524.935,667.313 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,610.227 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,286.743 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 v 57.086"/>
+                    <path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="3.36" d="m 281.937,567.365 c -18.693,-3.298 -39.337,-11.862 -55.874,-23.176 -10.335,-7.072 -27.732,-24.506 -34.916,-34.991 -8.344,-12.179 -16.814,-30.622 -20.73,-45.14 l -3.399,-12.6 -0.313,-101.571 c -0.22,-71.234 -0.659,-101.988 -1.472,-102.967 -0.915,-1.103 -8.949,-1.396 -38.277,-1.396 H 89.839 v -25.542 -25.542 h 102.169 102.169 v 25.542 25.542 h -37.119 c -30.522,0 -37.338,0.265 -38.355,1.49 -0.925,1.115 -1.153,25.992 -0.904,98.71 0.332,97.089 0.336,97.231 2.727,105.734 10.136,36.043 37.497,60.074 74.57,65.495 l 8.659,1.266 v 25.42 25.42 l -6.652,-0.096 c -3.658,-0.053 -10.483,-0.772 -15.166,-1.598 z"/>
+                    <path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="2.21" d="m 318.654,638.767 v -26.074 h 37.781 37.781 v -96.36 c 0,-83.766 -0.221,-97.432 -1.686,-104.563 -7.673,-37.337 -38.947,-65.842 -76.803,-70.006 l -6.652,-0.732 v -25.99 -25.99 l 6.652,0.663 c 3.658,0.364 10.662,1.373 15.564,2.24 53.265,9.431 96.881,50.153 110.277,102.96 4.487,17.686 4.797,25.72 4.797,124.08 v 93.697 h 37.781 37.781 v 26.074 26.074 H 420.291 318.654 Z"/>
+                </svg>
             </div>
 
             <h2 data-lv="Tad un Tagad" data-en="Then and Today">Tad un Tagad</h2>
@@ -276,7 +287,7 @@
                     <li data-lv="Caurspīdīguma kontrole (0-100%)" data-en="Opacity control (0-100%)">Caurspīdīguma kontrole (0-100%)</li>
                     <li data-lv="Digitālā tālummaiņa (1x-3x)" data-en="Digital zoom (1x-3x)">Digitālā tālummaiņa (1x-3x)</li>
                     <li data-lv="Interaktīvs salīdzināšanas slaideris" data-en="Interactive comparison slider">Interaktīvs salīdzināšanas slaideris</li>
-                    <li data-lv="Salīdzinājuma saglabāšana (JPG)" data-en="Save comparison (JPG)">Salīdzinājuma saglabāšana (JPG)</li>
+                    <li data-lv="Saglabāšana JPG: blakus, viens virs otra vai tikai Tagad" data-en="Save as JPG: side by side, stacked or Today only">Saglabāšana JPG: blakus, viens virs otra vai tikai Tagad</li>
                     <li data-lv="Gaišā / tumšā tēma" data-en="Light / dark theme">Gaišā / tumšā tēma</li>
                     <li data-lv="Latviešu un angļu valoda" data-en="Latvian and English language">Latviešu un angļu valoda</li>
                     <li data-lv="Darbojas offline (PWA)" data-en="Works offline (PWA)">Darbojas offline (PWA)</li>
@@ -292,7 +303,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v2.9</div>
+            <div class="info-version">© didthis.lv 2026 v3.0</div>
         </div>
     </div>
     
@@ -354,11 +365,7 @@
             <div class="action-buttons">
                 <button class="btn btn-primary" id="captureBtn" onclick="capturePhoto()"><i class="fa-solid fa-camera"></i><span data-lv="Uzņemt foto" data-en="Capture photo">Uzņemt foto</span></button>
                 <button class="btn btn-ghost" id="compareBtn" style="display:none" onclick="toggleComparison()"><i class="fa-solid fa-repeat" id="compareBtnIcon"></i><span id="compareBtnText" data-lv="Salīdzināt" data-en="Compare" data-lv-alt="Atpakaļ" data-en-alt="Back">Salīdzināt</span></button>
-                <button class="btn btn-ghost" id="saveBtn" style="display:none" onclick="saveComparison()"><i class="fa-solid fa-floppy-disk"></i><span data-lv="Saglabāt kopā" data-en="Save Both">Saglabāt kopā</span></button>
-                
-                <button class="btn btn-ghost" id="saveThenBtn" style="display:none" onclick="saveIndividual('then')"><i class="fa-solid fa-image"></i><span data-lv="Saglabāt Tad" data-en="Save Then">Saglabāt Tad</span></button>
-                <button class="btn btn-ghost" id="saveNowBtn" style="display:none" onclick="saveIndividual('now')"><i class="fa-solid fa-camera-retro"></i><span data-lv="Saglabāt Tagad" data-en="Save Today">Saglabāt Tagad</span></button>
-
+                <button class="btn btn-ghost" id="saveBtn" style="display:none" onclick="openSaveModal()"><i class="fa-solid fa-floppy-disk"></i><span data-lv="Saglabāt" data-en="Save">Saglabāt</span></button>
                 <button class="btn btn-danger" id="resetBtn" onclick="resetApp()"><i class="fa-solid fa-rotate-left"></i><span data-lv="Sākt no jauna" data-en="Start over">Sākt no jauna</span></button>
             </div>
             <div class="control-group" id="uploadModernGroup" style="display:none">
@@ -381,41 +388,36 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v2.9</span>
+                <span>© didthis.lv 2026 v3.0</span>
             </div>
         </footer>
+    </div>
+    <div class="info-modal-overlay" id="saveModal" onclick="if(event.target===this)closeSaveModal()">
+        <div class="info-modal save-modal">
+            <button class="info-close" onclick="closeSaveModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h2 data-lv="Saglabāt kā" data-en="Save as">Saglabāt kā</h2>
+            <div class="info-subtitle" data-lv="Izvēlies, kā saglabāt rezultātu" data-en="Choose how to save the result">Izvēlies, kā saglabāt rezultātu</div>
+            <div class="save-options">
+                <button class="save-option" onclick="saveComparison('side')">
+                    <div class="so-icon side"><span></span><span></span></div>
+                    <div class="so-text"><span class="so-title" data-lv="Blakus" data-en="Side by side">Blakus</span><span class="so-desc" data-lv="Tad pa kreisi, Tagad pa labi" data-en="Then on the left, Today on the right">Tad pa kreisi, Tagad pa labi</span></div>
+                </button>
+                <button class="save-option" onclick="saveComparison('stacked')">
+                    <div class="so-icon stack"><span></span><span></span></div>
+                    <div class="so-text"><span class="so-title" data-lv="Viens virs otra" data-en="Stacked">Viens virs otra</span><span class="so-desc" data-lv="Tad augšā, Tagad apakšā" data-en="Then on top, Today below">Tad augšā, Tagad apakšā</span></div>
+                </button>
+                <button class="save-option" onclick="saveComparison('now')">
+                    <div class="so-icon single"><span></span></div>
+                    <div class="so-text"><span class="so-title" data-lv="Tikai Tagad" data-en="Today only">Tikai Tagad</span><span class="so-desc" data-lv="Tikai jaunais foto, bez salīdzinājuma" data-en="Only the new photo, no comparison">Tikai jaunais foto, bez salīdzinājuma</span></div>
+                </button>
+            </div>
+        </div>
     </div>
     <a id="download-link" download="tad-un-tagad.jpg"></a>
 
     <script>
         let stream=null,historicalImage=null,capturedImageData=null,currentZoom=1,isComparing=false,bmcWidgetLoaded=false;
-        const translations={
-            toasts:{
-                cameraActive:{lv:'Kamera aktivizēta',en:'Camera activated'},
-                photoCaptured:{lv:'Foto uzņemts veiksmīgi!',en:'Photo captured!'},
-                captureFirst:{lv:'Vispirms uzņem foto!',en:'Capture a photo first!'},
-                saved:{lv:'Salīdzinājums saglabāts!',en:'Comparison saved!'},
-                savedImage:{lv:'Attēls saglabāts!',en:'Image saved!'},
-                confirmReset:{lv:'Vai tiešām vēlies sākt no jauna?',en:'Start over?'},
-                httpsRequired:{lv:'Kamera darbojas tikai ar HTTPS.',en:'Camera requires HTTPS.'}
-            },
-            errors:{
-                cameraFail:{lv:'Neizdevās piekļūt kamerai. ',en:'Could not access camera. '},
-                notAllowed:{lv:'Atļauj kameras piekļuvi iestatījumos.',en:'Allow camera access in settings.'},
-                notFound:{lv:'Kamera netika atrasta.',en:'Camera not found.'},
-                notReadable:{lv:'Kamera tiek izmantota citur.',en:'Camera in use.'},
-                generic:{lv:'Pārliecinies par kameras atļauju.',en:'Check camera permission.'},
-                warning:{lv:'Brīdinājums',en:'Warning'},
-                desktopUpload:{lv:'Izmanto pogu zemāk, lai ielādētu mūsdienu foto.',en:'Use the button below to upload modern photo.'}
-            },
-            loading:{
-                camera:{lv:'Kameras aktivizēšana',en:'Activating camera'}
-            },
-            save:{
-                then:{lv:'TAD',en:'THEN'},
-                now:{lv:'TAGAD',en:'TODAY'}
-            }
-        };
+        const translations={toasts:{cameraActive:{lv:'Kamera aktivizēta',en:'Camera activated'},photoCaptured:{lv:'Foto uzņemts veiksmīgi!',en:'Photo captured!'},captureFirst:{lv:'Vispirms uzņem foto!',en:'Capture a photo first!'},saved:{lv:'Salīdzinājums saglabāts!',en:'Comparison saved!'},confirmReset:{lv:'Vai tiešām vēlies sākt no jauna?',en:'Start over?'},httpsRequired:{lv:'Kamera darbojas tikai ar HTTPS.',en:'Camera requires HTTPS.'}},errors:{cameraFail:{lv:'Neizdevās piekļūt kamerai. ',en:'Could not access camera. '},notAllowed:{lv:'Atļauj kameras piekļuvi iestatījumos.',en:'Allow camera access in settings.'},notFound:{lv:'Kamera netika atrasta.',en:'Camera not found.'},notReadable:{lv:'Kamera tiek izmantota citur.',en:'Camera in use.'},generic:{lv:'Pārliecinies par kameras atļauju.',en:'Check camera permission.'},warning:{lv:'Brīdinājums',en:'Warning'},desktopUpload:{lv:'Izmanto pogu zemāk, lai ielādētu mūsdienu foto.',en:'Use the button below to upload modern photo.'}},loading:{camera:{lv:'Kameras aktivizēšana',en:'Activating camera'}},save:{then:{lv:'TAD',en:'THEN'},now:{lv:'TAGAD',en:'TODAY'}}};
         function t(c,k){return translations[c]?.[k]?.[document.documentElement.getAttribute('data-lang')||'lv']||'';}
 
         function openInfo(){document.getElementById('infoModal').classList.add('active');}
@@ -429,48 +431,60 @@
         function checkSecureContext(){if(!window.isSecureContext){showToast(t('toasts','httpsRequired'),'warning');return false;}return true;}
         let historicalInputUsed=false,modernInputOpened=false;
         document.getElementById('historicalInput').addEventListener('change',function(e){if(historicalInputUsed){console.warn('Historical input already used, ignoring');return;}const f=e.target.files[0];if(f){console.log('Historical photo selected:',f.name);historicalInputUsed=true;const r=new FileReader();r.onload=function(ev){historicalImage=ev.target.result;console.log('Historical photo loaded, historicalImage length:',historicalImage.length);document.getElementById('historical-overlay').src=historicalImage;document.getElementById('historical-comparison').src=historicalImage;document.getElementById('uploadSection').classList.add('active');document.getElementById('uploadSection').style.pointerEvents='none';if(checkSecureContext())startCamera();};r.readAsDataURL(f);}});
-        document.getElementById('modernInput').addEventListener('change',function(e){console.log('modernInput change event fired');modernInputOpened=false;console.log('modernInputOpened reset to false');const f=e.target.files[0];if(f){console.log('Modern photo selected:',f.name);document.getElementById('uploadModernGroup').style.display='none';console.log('Upload modern group hidden IMMEDIATELY');const r=new FileReader();r.onload=function(ev){capturedImageData=ev.target.result;console.log('Modern photo loaded, capturedImageData length:',capturedImageData.length);document.getElementById('captured-image').src=capturedImageData;document.getElementById('compareBtn').style.display='inline-flex';document.getElementById('saveBtn').style.display='inline-flex';document.getElementById('saveThenBtn').style.display='inline-flex';document.getElementById('saveNowBtn').style.display='inline-flex';showToast(t('toasts','photoCaptured'));};r.readAsDataURL(f);}else{console.log('No file selected in modernInput');}console.log('modernInput handler finished');});
+        document.getElementById('modernInput').addEventListener('change',function(e){console.log('modernInput change event fired');modernInputOpened=false;console.log('modernInputOpened reset to false');const f=e.target.files[0];if(f){console.log('Modern photo selected:',f.name);document.getElementById('uploadModernGroup').style.display='none';console.log('Upload modern group hidden IMMEDIATELY');const r=new FileReader();r.onload=function(ev){capturedImageData=ev.target.result;console.log('Modern photo loaded, capturedImageData length:',capturedImageData.length);document.getElementById('captured-image').src=capturedImageData;document.getElementById('compareBtn').style.display='inline-flex';document.getElementById('saveBtn').style.display='inline-flex';showToast(t('toasts','photoCaptured'));};r.readAsDataURL(f);}else{console.log('No file selected in modernInput');}console.log('modernInput handler finished');});
         document.getElementById('modernInput').addEventListener('click',function(e){console.log('modernInput CLICK event detected!');});
         document.getElementById('modernInput').addEventListener('cancel',function(e){console.log('modernInput CANCEL event detected!');modernInputOpened=false;});
         document.getElementById('modernInput').addEventListener('blur',function(e){console.log('modernInput BLUR event detected!');if(modernInputOpened){setTimeout(function(){console.log('Delayed reset of modernInputOpened due to blur');modernInputOpened=false;},100);}});
         async function startCamera(){const ec=document.getElementById('errorContainer');ec.innerHTML=`<div class="loading">${t('loading','camera')}<div class="loading-dots"><span></span><span></span><span></span></div></div>`;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});const v=document.getElementById('video-feed');v.srcObject=stream;v.onloadedmetadata=()=>{v.play();document.getElementById('cameraContainer').classList.add('active');document.getElementById('controlsPanel').style.display='block';document.getElementById('statusPill').classList.add('active');document.getElementById('uploadModernGroup').style.display='none';ec.innerHTML='';showToast(t('toasts','cameraActive'));};}catch(err){const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);if(err.name==='NotAllowedError'&&isMobile){let m=t('errors','cameraFail')+t('errors','notAllowed');ec.innerHTML=`<div class="error-message"><h3><i class="fa-solid fa-triangle-exclamation" style="margin-right:6px"></i>${t('errors','warning')}</h3><p>${m}</p></div>`;return;}document.getElementById('cameraContainer').classList.add('active');document.getElementById('video-feed').style.display='none';document.getElementById('historical-overlay').style.display='none';document.getElementById('viewfinder').style.display='none';document.getElementById('statusPill').style.display='none';document.getElementById('controlsPanel').style.display='block';document.getElementById('opacityGroup').style.display='none';document.getElementById('zoomGroup').style.display='none';document.getElementById('captureBtn').style.display='none';document.getElementById('uploadModernGroup').style.display='block';ec.innerHTML='';let m=t('errors','cameraFail');if(err.name==='NotFoundError')m+=t('errors','notFound');else if(err.name==='NotReadableError')m+=t('errors','notReadable');else if(!isMobile)m+=t('errors','desktopUpload');showToast(m,'warning');}}
         document.getElementById('opacitySlider').addEventListener('input',function(e){document.getElementById('historical-overlay').style.opacity=e.target.value/100;document.getElementById('opacityValue').textContent=e.target.value+'%';});
         document.getElementById('zoomSlider').addEventListener('input',function(e){currentZoom=e.target.value/100;document.getElementById('video-feed').style.transform=`scale(${currentZoom})`;document.getElementById('zoomValue').textContent=currentZoom.toFixed(1)+'x';});
-        
-        function capturePhoto(){const v=document.getElementById('video-feed'),c=document.getElementById('snapshot-canvas'),hi=new Image();hi.src=historicalImage;hi.onload=function(){const tw=hi.naturalWidth,th=hi.naturalHeight,ta=tw/th;c.width=tw;c.height=th;const ctx=c.getContext('2d'),va=v.videoWidth/v.videoHeight;let sx,sy,sw,sh;if(va>ta){sh=v.videoHeight;sw=sh*ta;sx=(v.videoWidth-sw)/2;sy=0;}else{sw=v.videoWidth;sh=sw/ta;sx=0;sy=(v.videoHeight-sh)/2;}ctx.save();ctx.translate(tw/2,th/2);ctx.scale(currentZoom,currentZoom);ctx.translate(-tw/2,-th/2);ctx.drawImage(v,sx,sy,sw,sh,0,0,tw,th);ctx.restore();capturedImageData=c.toDataURL('image/jpeg',0.95);document.getElementById('captured-image').src=capturedImageData;document.getElementById('compareBtn').style.display='inline-flex';document.getElementById('saveBtn').style.display='inline-flex';document.getElementById('saveThenBtn').style.display='inline-flex';document.getElementById('saveNowBtn').style.display='inline-flex';if(navigator.vibrate)navigator.vibrate(50);showToast(t('toasts','photoCaptured'));};}
-        
+        function capturePhoto(){const v=document.getElementById('video-feed'),c=document.getElementById('snapshot-canvas'),hi=new Image();hi.src=historicalImage;hi.onload=function(){const tw=hi.naturalWidth,th=hi.naturalHeight,ta=tw/th;c.width=tw;c.height=th;const ctx=c.getContext('2d'),va=v.videoWidth/v.videoHeight;let sx,sy,sw,sh;if(va>ta){sh=v.videoHeight;sw=sh*ta;sx=(v.videoWidth-sw)/2;sy=0;}else{sw=v.videoWidth;sh=sw/ta;sx=0;sy=(v.videoHeight-sh)/2;}ctx.save();ctx.translate(tw/2,th/2);ctx.scale(currentZoom,currentZoom);ctx.translate(-tw/2,-th/2);ctx.drawImage(v,sx,sy,sw,sh,0,0,tw,th);ctx.restore();capturedImageData=c.toDataURL('image/jpeg',0.95);document.getElementById('captured-image').src=capturedImageData;document.getElementById('compareBtn').style.display='inline-flex';document.getElementById('saveBtn').style.display='inline-flex';if(navigator.vibrate)navigator.vibrate(50);showToast(t('toasts','photoCaptured'));};}
         function toggleComparison(){const sc=document.getElementById('sliderComparison'),vid=document.getElementById('video-feed'),ov=document.getElementById('historical-overlay'),ct=document.getElementById('compareBtnText'),ci=document.getElementById('compareBtnIcon'),og=document.getElementById('opacityGroup'),zg=document.getElementById('zoomGroup'),csg=document.getElementById('comparisonSliderGroup'),cap=document.getElementById('captureBtn'),rst=document.getElementById('resetBtn'),hint=document.getElementById('sliderHint'),pill=document.getElementById('statusPill'),vf=document.getElementById('viewfinder'),lang=document.documentElement.getAttribute('data-lang');if(sc.classList.contains('active')){isComparing=false;sc.classList.remove('active');vid.style.display='block';ov.style.display='block';ct.textContent=ct.getAttribute('data-'+lang);ci.className='fa-solid fa-repeat';og.style.display='block';zg.style.display='block';cap.style.display='inline-flex';rst.style.display='inline-flex';csg.style.display='none';hint.classList.remove('active');pill.classList.add('active');vf.style.display='block';}else{if(!capturedImageData){showToast(t('toasts','captureFirst'),'warning');return;}isComparing=true;document.getElementById('comparisonSlider').value=50;updateSliderComparison(50);sc.classList.add('active');vid.style.display='none';ov.style.display='none';ct.textContent=ct.getAttribute('data-'+lang+'-alt');ci.className='fa-solid fa-video';og.style.display='none';zg.style.display='none';cap.style.display='none';rst.style.display='none';csg.style.display='block';hint.classList.add('active');pill.classList.remove('active');vf.style.display='none';if(!bmcWidgetLoaded){console.log('Loading Buy Me a Coffee widget...');bmcWidgetLoaded=true;const script=document.createElement('script');script.setAttribute('data-name','BMC-Widget');script.setAttribute('data-cfasync','false');script.src='https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js';script.setAttribute('data-id','didthislv');script.setAttribute('data-description','Atbalsti šīs aplikācijas izstrādi ☕');script.setAttribute('data-message','Paldies, ka lieto aplikāciju! 💛');script.setAttribute('data-color','#FFDD00');script.setAttribute('data-position','Right');script.setAttribute('data-x_margin','18');script.setAttribute('data-y_margin','18');document.body.appendChild(script);}}}
-        
         document.getElementById('comparisonSlider').addEventListener('input',function(e){updateSliderComparison(parseInt(e.target.value));});
-        
-        // Pazaudētā un atjaunotā funkcija
-        function updateSliderComparison(v){
-            document.getElementById('sliderDivider').style.left=v+'%';
-            document.getElementById('historical-comparison').style.clipPath=`inset(0 ${100-v}% 0 0)`;
-            document.getElementById('captured-image').style.clipPath=`inset(0 0 0 ${v}%)`;
-        }
-
-        function saveComparison(){console.log('saveComparison called');if(!capturedImageData || !historicalImage){showToast(t('toasts','captureFirst'),'warning');return;}const c=document.getElementById('snapshot-canvas'),ctx=c.getContext('2d'),i1=new Image(),i2=new Image();const st=getComputedStyle(document.documentElement),tc=st.getPropertyValue('--save-then').trim(),nc=st.getPropertyValue('--save-now').trim(),bg=st.getPropertyValue('--bg-primary').trim();i1.onload=function(){i2.onload=function(){const mw=Math.max(i1.width,i2.width),mh=Math.max(i1.height,i2.height);c.width=mw*2;c.height=mh;ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(i1,(mw-i1.width)/2,(mh-i1.height)/2);ctx.drawImage(i2,mw+(mw-i2.width)/2,(mh-i2.height)/2);const g=ctx.createLinearGradient(mw,0,mw,mh);g.addColorStop(0,'#6c5ce7');g.addColorStop(.5,'#a855f7');g.addColorStop(1,'#ec4899');ctx.strokeStyle=g;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(mw,0);ctx.lineTo(mw,mh);ctx.stroke();const fs=Math.max(32,mh/20);ctx.font=`bold ${fs}px sans-serif`;ctx.strokeStyle=bg;ctx.lineWidth=4;const p=30;ctx.fillStyle=tc;ctx.strokeText(t('save','then'),p,fs+p);ctx.fillText(t('save','then'),p,fs+p);ctx.fillStyle=nc;const nowX=mw+mw-p-ctx.measureText(t('save','now')).width;ctx.strokeText(t('save','now'),nowX,fs+p);ctx.fillText(t('save','now'),nowX,fs+p);document.getElementById('download-link').href=c.toDataURL('image/jpeg',.95);document.getElementById('download-link').click();if(navigator.vibrate)navigator.vibrate([50,100,50]);showToast(t('toasts','saved'))};i2.src=capturedImageData};i1.src=historicalImage}
-        
-        function saveIndividual(type){
-            if(!capturedImageData || !historicalImage){
-                showToast(t('toasts','captureFirst'),'warning');
-                return;
-            }
-            const link=document.getElementById('download-link');
-            if(type==='then'){
-                link.href=historicalImage;
-                link.download='tad.jpg';
+        function updateSliderComparison(v){document.getElementById('sliderDivider').style.left=v+'%';document.getElementById('historical-comparison').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.getElementById('captured-image').style.clipPath=`inset(0 0 0 ${v}%)`;}
+        function openSaveModal(){if(!capturedImageData||!historicalImage){showToast(t('toasts','captureFirst'),'warning');return;}document.getElementById('saveModal').classList.add('active');}
+        function closeSaveModal(){document.getElementById('saveModal').classList.remove('active');}
+        function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+        async function saveComparison(mode='side'){
+            closeSaveModal();
+            if(!capturedImageData||!historicalImage){showToast(t('toasts','captureFirst'),'warning');return;}
+            let i1,i2;
+            try{[i1,i2]=await Promise.all([loadImg(historicalImage),loadImg(capturedImageData)]);}catch(e){console.error('Image load failed',e);return;}
+            const c=document.getElementById('snapshot-canvas'),ctx=c.getContext('2d');
+            const st=getComputedStyle(document.documentElement),tc=st.getPropertyValue('--save-then').trim(),nc=st.getPropertyValue('--save-now').trim(),bg=st.getPropertyValue('--bg-primary').trim();
+            const mw=Math.max(i1.width,i2.width),mh=Math.max(i1.height,i2.height);
+            let filename='tad-un-tagad.jpg';
+            if(mode==='now'){
+                c.width=i2.width;c.height=i2.height;
+                ctx.drawImage(i2,0,0);
+                filename='tagad.jpg';
             }else{
-                link.href=capturedImageData;
-                link.download='tagad.jpg';
+                const stacked=mode==='stacked';
+                c.width=stacked?mw:mw*2;c.height=stacked?mh*2:mh;
+                ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+                const x2=stacked?(mw-i2.width)/2:mw+(mw-i2.width)/2,y2=stacked?mh+(mh-i2.height)/2:(mh-i2.height)/2;
+                ctx.drawImage(i1,(mw-i1.width)/2,(mh-i1.height)/2);
+                ctx.drawImage(i2,x2,y2);
+                const g=stacked?ctx.createLinearGradient(0,mh,mw,mh):ctx.createLinearGradient(mw,0,mw,mh);
+                g.addColorStop(0,'#6c5ce7');g.addColorStop(.5,'#a855f7');g.addColorStop(1,'#ec4899');
+                ctx.strokeStyle=g;ctx.lineWidth=6;ctx.beginPath();
+                if(stacked){ctx.moveTo(0,mh);ctx.lineTo(mw,mh);}else{ctx.moveTo(mw,0);ctx.lineTo(mw,mh);}
+                ctx.stroke();
+                const fs=Math.max(32,mh/20),p=30;
+                ctx.font=`bold ${fs}px sans-serif`;ctx.strokeStyle=bg;ctx.lineWidth=4;
+                const thenTxt=t('save','then'),nowTxt=t('save','now');
+                ctx.fillStyle=tc;ctx.strokeText(thenTxt,p,fs+p);ctx.fillText(thenTxt,p,fs+p);
+                ctx.fillStyle=nc;
+                const nowX=stacked?mw-p-ctx.measureText(nowTxt).width:mw+mw-p-ctx.measureText(nowTxt).width,nowY=stacked?mh+fs+p:fs+p;
+                ctx.strokeText(nowTxt,nowX,nowY);ctx.fillText(nowTxt,nowX,nowY);
+                filename=stacked?'tad-un-tagad-virs.jpg':'tad-un-tagad-blakus.jpg';
             }
-            link.click();
-            if(navigator.vibrate)navigator.vibrate(50);
-            showToast(t('toasts','savedImage'));
+            const dl=document.getElementById('download-link');
+            dl.href=c.toDataURL('image/jpeg',.95);dl.download=filename;dl.click();
+            if(navigator.vibrate)navigator.vibrate([50,100,50]);
+            showToast(t('toasts','saved'));
         }
-
-        function resetApp(){if(confirm(t('toasts','confirmReset'))){if(stream)stream.getTracks().forEach(t=>t.stop());isComparing=false;historicalInputUsed=false;modernInputOpened=false;bmcWidgetLoaded=false;document.getElementById('uploadSection').classList.remove('active');document.getElementById('uploadSection').style.pointerEvents='';document.getElementById('cameraContainer').classList.remove('active');document.getElementById('controlsPanel').style.display='none';document.getElementById('compareBtn').style.display='none';document.getElementById('saveBtn').style.display='none';document.getElementById('saveThenBtn').style.display='none';document.getElementById('saveNowBtn').style.display='none';document.getElementById('sliderComparison').classList.remove('active');document.getElementById('captureBtn').style.display='inline-flex';document.getElementById('resetBtn').style.display='inline-flex';document.getElementById('errorContainer').innerHTML='';document.getElementById('sliderHint').classList.remove('active');document.getElementById('statusPill').classList.remove('active');document.getElementById('opacityGroup').style.display='block';document.getElementById('zoomGroup').style.display='block';document.getElementById('viewfinder').style.display='block';document.getElementById('uploadModernGroup').style.display='none';const lang=document.documentElement.getAttribute('data-lang'),ct=document.getElementById('compareBtnText');ct.textContent=ct.getAttribute('data-'+lang);historicalImage=null;capturedImageData=null;currentZoom=1;document.getElementById('opacitySlider').value=50;document.getElementById('opacityValue').textContent='50%';document.getElementById('zoomSlider').value=100;document.getElementById('zoomValue').textContent='1.0x';document.getElementById('historicalInput').value='';document.getElementById('modernInput').value='';document.getElementById('video-feed').style.transform='scale(1)';}}
+        function resetApp(){if(confirm(t('toasts','confirmReset'))){if(stream)stream.getTracks().forEach(t=>t.stop());isComparing=false;historicalInputUsed=false;modernInputOpened=false;bmcWidgetLoaded=false;document.getElementById('uploadSection').classList.remove('active');document.getElementById('uploadSection').style.pointerEvents='';document.getElementById('cameraContainer').classList.remove('active');document.getElementById('controlsPanel').style.display='none';document.getElementById('compareBtn').style.display='none';document.getElementById('saveBtn').style.display='none';closeSaveModal();document.getElementById('sliderComparison').classList.remove('active');document.getElementById('captureBtn').style.display='inline-flex';document.getElementById('resetBtn').style.display='inline-flex';document.getElementById('errorContainer').innerHTML='';document.getElementById('sliderHint').classList.remove('active');document.getElementById('statusPill').classList.remove('active');document.getElementById('opacityGroup').style.display='block';document.getElementById('zoomGroup').style.display='block';document.getElementById('viewfinder').style.display='block';document.getElementById('uploadModernGroup').style.display='none';const lang=document.documentElement.getAttribute('data-lang'),ct=document.getElementById('compareBtnText');ct.textContent=ct.getAttribute('data-'+lang);historicalImage=null;capturedImageData=null;currentZoom=1;document.getElementById('opacitySlider').value=50;document.getElementById('opacityValue').textContent='50%';document.getElementById('zoomSlider').value=100;document.getElementById('zoomValue').textContent='1.0x';document.getElementById('historicalInput').value='';document.getElementById('modernInput').value='';document.getElementById('video-feed').style.transform='scale(1)';}}
         document.body.addEventListener('touchmove',function(e){if(e.target.closest('.camera-container'))e.preventDefault();},{passive:false});
         if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
     </script>

@@ -12,7 +12,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🔍 **Zoom function** - Zoom in/out (1.0x-3.0x)
 - 📷 **Photo capture** - Capture the "now" photo in the same resolution as the historical image
 - 🔄 **Comparison mode** - Interactive slider between the historical and new photo
-- 💾 **Save** - Save the comparison with both images side by side (THEN | NOW)
+- 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only
 - 📳 **Haptic feedback** - Vibration confirmations on mobile devices
 - 🌗 **Light / dark theme** - Toggle with a button
 - 🌐 **Language support** - Latvian (LV) and English (EN)
@@ -27,7 +27,7 @@ https://didthislv.github.io/tad-un-tagad/
    - Use zoom to precisely align the view
    - Capture a photo when satisfied with the position
 5. Use the comparison slider to view "then and now"
-6. Save the result - individual images or all together!
+6. Tap **Save** and choose the format: side by side, stacked, or only the "Today" photo
 
 ### 📱 Mobile device requirements
 
@@ -62,7 +62,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v2.9
+© didthis.lv 2026 v3.0
 
 ---
 
@@ -84,7 +84,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🔍 **Zoom funkcija** - Tuvināšana/tālināšana (1.0x-3.0x)
 - 📷 **Foto uzņemšana** - Uzņem "tagad" attēlu tādā pašā izšķirtspējā kā vēsturiskais
 - 🔄 **Salīdzināšanas režīms** - Interaktīvs slaideris starp vēsturisko un jauno foto
-- 💾 **Saglabāšana** - Saglabā salīdzinājumu ar abiem attēliem blakus (TAD | TAGAD)
+- 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu
 - 📳 **Haptiskā atgriezeniskā saite** - Vibrācijas apstiprinājumi mobilajās ierīcēs
 - 🌗 **Gaišā / tumšā tēma** - Pārslēdzama ar pogu
 - 🌐 **Valodu atbalsts** - Latviešu (LV) un angļu (EN) valoda
@@ -99,7 +99,7 @@ https://didthislv.github.io/tad-un-tagad/
    - Izmanto zoom, lai precīzi izlīdzinātu
    - Uzņem foto, kad esi apmierināts ar pozīciju
 5. Izmanto salīdzināšanas slīdni, lai skatītu "tad un tagad"
-6. Saglabā rezultātu - atsevišķus attēlus vai kopā!
+6. Nospied **Saglabāt** un izvēlies formātu: blakus, viens virs otra vai tikai "Tagad" foto
 
 ### 📱 Mobilās ierīces prasības
 
@@ -134,4 +134,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v2.9
+© didthis.lv 2026 v3.0
