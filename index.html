@@ -232,6 +232,12 @@
         .save-option .so-text{display:flex;flex-direction:column;gap:2px}
         .save-option .so-title{font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600}
         .save-option .so-desc{font-size:0.65rem;color:var(--text-muted)}
+        .save-labels-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);cursor:pointer;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;font-weight:500;color:var(--text-primary)}
+        .save-labels-toggle small{display:block;font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:400;color:var(--text-muted);margin-top:2px}
+        .save-labels-toggle input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:40px;height:22px;border-radius:50px;background:var(--slider-track);border:1px solid var(--border);position:relative;cursor:pointer;transition:background 0.3s ease}
+        .save-labels-toggle input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--text-secondary);transition:all 0.3s ease}
+        .save-labels-toggle input:checked{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-color:transparent}
+        .save-labels-toggle input:checked::after{left:20px;background:#fff}
         canvas{display:none}#download-link{display:none}
         @media(max-width:768px){.action-buttons{flex-direction:column}.btn{width:100%;justify-content:center}}
         .camera-container,.controls-panel{animation:slideUp 0.5s cubic-bezier(0.4,0,0.2,1)}
@@ -411,6 +417,10 @@
                     <div class="so-text"><span class="so-title" data-lv="Tikai Tagad" data-en="Today only">Tikai Tagad</span><span class="so-desc" data-lv="Tikai jaunais foto, bez salīdzinājuma" data-en="Only the new photo, no comparison">Tikai jaunais foto, bez salīdzinājuma</span></div>
                 </button>
             </div>
+            <label class="save-labels-toggle">
+                <span><span data-lv="Uzraksti “Tad” un “Tagad”" data-en="“Then” and “Today” labels">Uzraksti “Tad” un “Tagad”</span><small data-lv="Attiecas uz variantiem “Blakus” un “Viens virs otra”" data-en="Applies to “Side by side” and “Stacked”">Attiecas uz variantiem “Blakus” un “Viens virs otra”</small></span>
+                <input type="checkbox" id="saveLabelsToggle" checked>
+            </label>
         </div>
     </div>
     <a id="download-link" download="tad-un-tagad.jpg"></a>
@@ -443,6 +453,7 @@
         document.getElementById('comparisonSlider').addEventListener('input',function(e){updateSliderComparison(parseInt(e.target.value));});
         function updateSliderComparison(v){document.getElementById('sliderDivider').style.left=v+'%';document.getElementById('historical-comparison').style.clipPath=`inset(0 ${100-v}% 0 0)`;document.getElementById('captured-image').style.clipPath=`inset(0 0 0 ${v}%)`;}
         function openSaveModal(){if(!capturedImageData||!historicalImage){showToast(t('toasts','captureFirst'),'warning');return;}document.getElementById('saveModal').classList.add('active');}
+        (function(){const el=document.getElementById('saveLabelsToggle');try{if(localStorage.getItem('saveLabels')==='0')el.checked=false;}catch(e){}el.addEventListener('change',()=>{try{localStorage.setItem('saveLabels',el.checked?'1':'0');}catch(e){}});})();
         function closeSaveModal(){document.getElementById('saveModal').classList.remove('active');}
         function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
         async function saveComparison(mode='side'){
@@ -451,7 +462,7 @@
             let i1,i2;
             try{[i1,i2]=await Promise.all([loadImg(historicalImage),loadImg(capturedImageData)]);}catch(e){console.error('Image load failed',e);return;}
             const c=document.getElementById('snapshot-canvas'),ctx=c.getContext('2d');
-            const st=getComputedStyle(document.documentElement),tc=st.getPropertyValue('--save-then').trim(),nc=st.getPropertyValue('--save-now').trim(),bg=st.getPropertyValue('--bg-primary').trim();
+            const showLabels=document.getElementById('saveLabelsToggle').checked;const st=getComputedStyle(document.documentElement),tc=st.getPropertyValue('--save-then').trim(),nc=st.getPropertyValue('--save-now').trim(),bg=st.getPropertyValue('--bg-primary').trim();
             const mw=Math.max(i1.width,i2.width),mh=Math.max(i1.height,i2.height);
             let filename='tad-un-tagad.jpg';
             if(mode==='now'){
@@ -470,6 +481,7 @@
                 ctx.strokeStyle=g;ctx.lineWidth=6;ctx.beginPath();
                 if(stacked){ctx.moveTo(0,mh);ctx.lineTo(mw,mh);}else{ctx.moveTo(mw,0);ctx.lineTo(mw,mh);}
                 ctx.stroke();
+                if(showLabels){
                 const fs=Math.max(32,mh/20),p=30;
                 ctx.font=`bold ${fs}px sans-serif`;ctx.strokeStyle=bg;ctx.lineWidth=4;
                 const thenTxt=t('save','then'),nowTxt=t('save','now');
@@ -477,6 +489,7 @@
                 ctx.fillStyle=nc;
                 const nowX=stacked?mw-p-ctx.measureText(nowTxt).width:mw+mw-p-ctx.measureText(nowTxt).width,nowY=stacked?mh+fs+p:fs+p;
                 ctx.strokeText(nowTxt,nowX,nowY);ctx.fillText(nowTxt,nowX,nowY);
+                }
                 filename=stacked?'tad-un-tagad-virs.jpg':'tad-un-tagad-blakus.jpg';
             }
             const dl=document.getElementById('download-link');

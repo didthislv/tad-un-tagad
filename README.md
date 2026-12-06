@@ -12,7 +12,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🔍 **Zoom function** - Zoom in/out (1.0x-3.0x)
 - 📷 **Photo capture** - Capture the "now" photo in the same resolution as the historical image
 - 🔄 **Comparison mode** - Interactive slider between the historical and new photo
-- 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only
+- 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only. The "THEN" / "NOW" labels can be switched off
 - 📳 **Haptic feedback** - Vibration confirmations on mobile devices
 - 🌗 **Light / dark theme** - Toggle with a button
 - 🌐 **Language support** - Latvian (LV) and English (EN)
@@ -84,7 +84,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🔍 **Zoom funkcija** - Tuvināšana/tālināšana (1.0x-3.0x)
 - 📷 **Foto uzņemšana** - Uzņem "tagad" attēlu tādā pašā izšķirtspējā kā vēsturiskais
 - 🔄 **Salīdzināšanas režīms** - Interaktīvs slaideris starp vēsturisko un jauno foto
-- 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu
+- 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu. Uzrakstus "TAD" un "TAGAD" var izslēgt
 - 📳 **Haptiskā atgriezeniskā saite** - Vibrācijas apstiprinājumi mobilajās ierīcēs
 - 🌗 **Gaišā / tumšā tēma** - Pārslēdzama ar pogu
 - 🌐 **Valodu atbalsts** - Latviešu (LV) un angļu (EN) valoda
