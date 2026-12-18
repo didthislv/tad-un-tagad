@@ -259,6 +259,8 @@
         .save-field-row{display:flex;gap:8px}.save-field-row .save-field{margin-bottom:0}
         .save-fields small{display:block;font-size:0.6rem;color:var(--text-muted)}
         @media(max-height:640px){.save-modal{padding:12px 12px 10px}.save-modal .info-subtitle{margin-bottom:8px}.save-options{gap:5px}.save-option{padding:6px 10px}.save-labels-toggle{margin-top:6px;padding:6px 10px}.save-fields{margin-top:6px;padding:8px 10px}.save-fields-title{margin-bottom:5px}.save-field{gap:2px;margin-bottom:5px}.save-field input{padding:6px 9px}}
+        .video-progress{height:6px;border-radius:6px;background:var(--slider-track-vis);overflow:hidden;margin:14px 0 16px}
+        #videoProgressBar{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--accent-1),var(--accent-3))}
         canvas{display:none}#download-link{display:none}
         @media(max-width:768px){.action-buttons{flex-direction:column}.btn{width:100%;justify-content:center}}
         .camera-container,.controls-panel{animation:slideUp 0.5s cubic-bezier(0.4,0,0.2,1)}
@@ -330,7 +332,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v4.4</div>
+            <div class="info-version">© didthis.lv 2026 v4.5</div>
         </div>
     </div>
     
@@ -415,7 +417,7 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v4.4</span>
+                <span>© didthis.lv 2026 v4.5</span>
             </div>
         </footer>
     </div>
@@ -441,10 +443,9 @@
                     <div class="so-icon"><i class="fa-solid fa-left-right"></i></div>
                     <div class="so-text"><span class="so-title" data-lv="Interaktīvs (HTML)" data-en="Interactive (HTML)">Interaktīvs (HTML)</span><span class="so-desc" data-lv="Fails ar bīdāmu slīdni, kā režīmā “Salīdzināt”" data-en="A file with a draggable slider, like “Compare”">Fails ar bīdāmu slīdni, kā režīmā “Salīdzināt”</span></div>
                 </button>
-                <button class="save-option" disabled>
+                <button class="save-option" onclick="saveVideo()">
                     <div class="so-icon"><i class="fa-solid fa-film"></i></div>
-                    <div class="so-text"><span class="so-title" data-lv="Animēts video" data-en="Animated video">Animēts video</span><span class="so-desc" data-lv="Slīdnis automātiski pārvelkas" data-en="The slider sweeps automatically">Slīdnis automātiski pārvelkas</span></div>
-                    <span class="so-badge" data-lv="Drīzumā" data-en="Soon">Drīzumā</span>
+                    <div class="so-text"><span class="so-title" data-lv="Animēts video" data-en="Animated video">Animēts video</span><span class="so-desc" data-lv="Slīdnis pats pārvelkas, ~9 s video" data-en="The slider sweeps by itself, ~9 s video">Slīdnis pats pārvelkas, ~9 s video</span></div>
                 </button>
             </div>
             <label class="save-labels-toggle">
@@ -452,7 +453,7 @@
                 <input type="checkbox" id="saveLabelsToggle" checked>
             </label>
             <div class="save-fields">
-                <div class="save-fields-title" data-lv="Apraksts interaktīvajam HTML · neobligāti" data-en="Interactive HTML description · optional">Apraksts interaktīvajam HTML · neobligāti</div>
+                <div class="save-fields-title" data-lv="Apraksts HTML un video failam · neobligāti" data-en="HTML and video description · optional">Apraksts HTML un video failam · neobligāti</div>
                 <label class="save-field"><span data-lv="Kas ir attēlā" data-en="What is in the photo">Kas ir attēlā</span><input type="text" id="saveTitle" maxlength="120" autocomplete="off"></label>
                 <div class="save-field-row">
                     <label class="save-field"><span data-lv="Kad bildēts “Tad”" data-en="When “Then” was taken">Kad bildēts “Tad”</span><input type="text" id="saveThenDate" maxlength="40" autocomplete="off"></label>
@@ -461,11 +462,19 @@
             </div>
         </div>
     </div>
+    <div class="info-modal-overlay" id="videoModal">
+        <div class="info-modal save-modal">
+            <h2 data-lv="Veido video…" data-en="Creating video…">Veido video…</h2>
+            <div class="info-subtitle" data-lv="Lūdzu, neaizver un nepamet šo lapu" data-en="Please keep this page open">Lūdzu, neaizver un nepamet šo lapu</div>
+            <div class="video-progress"><div id="videoProgressBar"></div></div>
+            <button class="btn btn-ghost" onclick="videoCancelled=true" data-lv="Atcelt" data-en="Cancel">Atcelt</button>
+        </div>
+    </div>
     <a id="download-link" download="tad-un-tagad.jpg"></a>
 
     <script>
         let stream=null,historicalImage=null,capturedImageData=null,currentZoom=1,isComparing=false,bmcWidgetLoaded=false;
-        const translations={toasts:{cameraActive:{lv:'Kamera aktivizēta',en:'Camera activated'},photoCaptured:{lv:'Foto uzņemts veiksmīgi!',en:'Photo captured!'},captureFirst:{lv:'Vispirms uzņem foto!',en:'Capture a photo first!'},saved:{lv:'Salīdzinājums saglabāts!',en:'Comparison saved!'},savedHtml:{lv:'Interaktīvais fails saglabāts!',en:'Interactive file saved!'},confirmReset:{lv:'Vai tiešām vēlies sākt no jauna?',en:'Start over?'},httpsRequired:{lv:'Kamera darbojas tikai ar HTTPS.',en:'Camera requires HTTPS.'}},errors:{cameraFail:{lv:'Neizdevās piekļūt kamerai. ',en:'Could not access camera. '},notAllowed:{lv:'Atļauj kameras piekļuvi iestatījumos.',en:'Allow camera access in settings.'},notFound:{lv:'Kamera netika atrasta.',en:'Camera not found.'},notReadable:{lv:'Kamera tiek izmantota citur.',en:'Camera in use.'},generic:{lv:'Pārliecinies par kameras atļauju.',en:'Check camera permission.'},warning:{lv:'Brīdinājums',en:'Warning'},desktopUpload:{lv:'Izmanto pogu zemāk, lai ielādētu mūsdienu foto.',en:'Use the button below to upload modern photo.'}},loading:{camera:{lv:'Kameras aktivizēšana',en:'Activating camera'}},save:{then:{lv:'TAD',en:'THEN'},now:{lv:'TAGAD',en:'TODAY'},phTitle:{lv:'piem., Rātslaukums, Rīga',en:'e.g., Town Hall Square, Riga'},phThen:{lv:'piem., 1935',en:'e.g., 1935'},phNow:{lv:'piem., 18.12.2026',en:'e.g., 18.12.2026'}}};
+        const translations={toasts:{cameraActive:{lv:'Kamera aktivizēta',en:'Camera activated'},photoCaptured:{lv:'Foto uzņemts veiksmīgi!',en:'Photo captured!'},captureFirst:{lv:'Vispirms uzņem foto!',en:'Capture a photo first!'},saved:{lv:'Salīdzinājums saglabāts!',en:'Comparison saved!'},savedHtml:{lv:'Interaktīvais fails saglabāts!',en:'Interactive file saved!'},savedVideo:{lv:'Video saglabāts!',en:'Video saved!'},videoUnsupported:{lv:'Šis pārlūks neatbalsta video saglabāšanu',en:'This browser does not support video saving'},videoFailed:{lv:'Neizdevās izveidot video',en:'Could not create the video'},confirmReset:{lv:'Vai tiešām vēlies sākt no jauna?',en:'Start over?'},httpsRequired:{lv:'Kamera darbojas tikai ar HTTPS.',en:'Camera requires HTTPS.'}},errors:{cameraFail:{lv:'Neizdevās piekļūt kamerai. ',en:'Could not access camera. '},notAllowed:{lv:'Atļauj kameras piekļuvi iestatījumos.',en:'Allow camera access in settings.'},notFound:{lv:'Kamera netika atrasta.',en:'Camera not found.'},notReadable:{lv:'Kamera tiek izmantota citur.',en:'Camera in use.'},generic:{lv:'Pārliecinies par kameras atļauju.',en:'Check camera permission.'},warning:{lv:'Brīdinājums',en:'Warning'},desktopUpload:{lv:'Izmanto pogu zemāk, lai ielādētu mūsdienu foto.',en:'Use the button below to upload modern photo.'}},loading:{camera:{lv:'Kameras aktivizēšana',en:'Activating camera'}},save:{then:{lv:'TAD',en:'THEN'},now:{lv:'TAGAD',en:'TODAY'},phTitle:{lv:'piem., Rātslaukums, Rīga',en:'e.g., Town Hall Square, Riga'},phThen:{lv:'piem., 1935',en:'e.g., 1935'},phNow:{lv:'piem., 18.12.2026',en:'e.g., 18.12.2026'}}};
         function t(c,k){return translations[c]?.[k]?.[document.documentElement.getAttribute('data-lang')||'lv']||'';}
 
         function openInfo(){document.getElementById('infoModal').classList.add('active');}
@@ -584,11 +593,11 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 #t{clip-path:inset(0 0 0 50%);-webkit-clip-path:inset(0 0 0 50%)}
 #h{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none}
 .lb{position:absolute;top:3%;font:700 clamp(8px,2.25vw,20px)/1.1 system-ui,sans-serif;letter-spacing:.04em;color:var(--f);-webkit-text-stroke:2.5px var(--o);paint-order:stroke fill;text-shadow:0 0 2px var(--o),0 0 2px var(--o);pointer-events:none;transition:opacity .2s}
-.cap{width:calc(var(--w) + 12px);text-align:center;color:#fff;font:600 clamp(15px,3.2vw,22px)/1.3 system-ui,-apple-system,sans-serif;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.dt{width:calc(var(--w) + 12px);padding:0 6px;display:flex;justify-content:space-between;gap:12px;color:#fff;font:500 13px/1.3 system-ui,-apple-system,sans-serif}
+.cap{width:calc(var(--w) + 4px);text-align:center;color:#fff;font:600 clamp(15px,3.2vw,22px)/1.3 system-ui,-apple-system,sans-serif;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dt{width:calc(var(--w) + 4px);padding:0 2px;display:flex;justify-content:space-between;gap:12px;color:#fff;font:500 13px/1.3 system-ui,-apple-system,sans-serif}
 .dt span{color:#9a9a9a;font-size:11px;letter-spacing:.08em;margin-right:6px}
 .dt .r{margin-left:auto;text-align:right}
-.sl{width:calc(var(--w) + 12px);padding:0 6px}
+.sl{width:calc(var(--w) + 4px);padding:0 2px}
 #r{width:100%;height:28px;background:transparent;-webkit-appearance:none;appearance:none;outline:none;cursor:pointer;--p:50%;touch-action:none}
 #r::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#fff,#fff) 0/var(--p) 100% no-repeat,#4a4a4a}
 #r::-moz-range-track{height:4px;background:linear-gradient(90deg,#fff,#fff) 0/var(--p) 100% no-repeat,#4a4a4a}
@@ -632,6 +641,102 @@ window.addEventListener('load',function(){setTimeout(hint,500);});
             setTimeout(()=>URL.revokeObjectURL(url),10000);
             if(navigator.vibrate)navigator.vibrate([50,100,50]);
             showToast(t('toasts','savedHtml'));
+        }
+        let videoCancelled=false;
+        function wrapLines(ctx,text,maxW,maxLines){const words=text.split(/\s+/),lines=[];let cur='';for(const w of words){const test=cur?cur+' '+w:w;if(!cur||ctx.measureText(test).width<=maxW){cur=test;}else{lines.push(cur);cur=w;}}if(cur)lines.push(cur);if(lines.length>maxLines){lines.length=maxLines;let l=lines[maxLines-1];while(l.length>1&&ctx.measureText(l+'…').width>maxW)l=l.slice(0,-1);lines[maxLines-1]=l+'…';}return lines;}
+        async function saveVideo(){
+            closeSaveModal();
+            if(!capturedImageData||!historicalImage){showToast(t('toasts','captureFirst'),'warning');return;}
+            if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream){showToast(t('toasts','videoUnsupported'),'warning');return;}
+            let i1,i2;
+            try{[i1,i2]=await Promise.all([loadImg(historicalImage),loadImg(capturedImageData)]);}catch(e){console.error('Image load failed',e);return;}
+            const showLabels=document.getElementById('saveLabelsToggle').checked;
+            const thenTxt=t('save','then'),nowTxt=t('save','now');
+            const uTitle=document.getElementById('saveTitle').value.trim(),uThen=document.getElementById('saveThenDate').value.trim(),uNow=document.getElementById('saveNowDate').value.trim();
+            /* ---- parametri ---- */
+            const W=1080,MAXH=1350,M=40,FR=4,GAP=28,TFS=44,DFS=30,SLH=36;
+            const HOLD0=800,SWEEP=3200,HOLD1=1000,HOLD2=600,TOTAL=HOLD0+SWEEP+HOLD1+SWEEP+HOLD2,FPS=30,BPS=8e6;
+            /* ---- izkārtojums ---- */
+            const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0.01;pointer-events:none';
+            const ctx=cv.getContext('2d');
+            ctx.font=`600 ${TFS}px system-ui,-apple-system,sans-serif`;
+            const tLines=uTitle?wrapLines(ctx,uTitle,W-2*M,2):[];
+            const titleH=tLines.length?Math.round(tLines.length*TFS*1.3):0;
+            const hasDates=!!(uThen||uNow),datesH=hasDates?Math.round(DFS*1.3):0;
+            const fixed=M+(titleH?titleH+GAP:0)+2*FR+(hasDates?GAP+datesH:0)+GAP+SLH+M;
+            const ratio=i1.width/i1.height,maxW=W-2*M-2*FR;
+            let imgH=Math.min(Math.round(maxW/ratio),MAXH-fixed),imgW=Math.round(imgH*ratio);
+            if(imgW>maxW){imgW=maxW;imgH=Math.round(imgW/ratio);}
+            const H=Math.ceil((fixed+imgH)/2)*2;
+            cv.width=W;cv.height=H;
+            const fw=imgW+2*FR,fx=Math.round((W-fw)/2);
+            let y=M;const titleY=y;if(titleH)y+=titleH+GAP;
+            const fy=y,ix=fx+FR,iy=fy+FR;y+=imgH+2*FR;
+            let datesY=0;if(hasDates){y+=GAP;datesY=y;y+=datesH;}
+            y+=GAP;const sy=y+SLH/2;
+            /* ---- uzrakstu krāsas (pēc fona gaišuma) ---- */
+            const lum=(img,fx2,fy2,fw2,fh2)=>{try{const c2=document.createElement('canvas');c2.width=c2.height=24;const x2=c2.getContext('2d');x2.drawImage(img,img.width*fx2,img.height*fy2,img.width*fw2,img.height*fh2,0,0,24,24);const d=x2.getImageData(0,0,24,24).data;let sum=0,n=0;for(let k=0;k<d.length;k+=4){sum+=0.2126*d[k]+0.7152*d[k+1]+0.0722*d[k+2];n++;}return sum/n;}catch(e){return 0;}};
+            const thenDark=lum(i1,0,0,.3,.12)<128,nowDark=lum(i2,.7,0,.3,.12)<128;
+            const lblFs=Math.max(22,Math.round(imgW*0.034));
+            const cover=(img,x,y2,w,h)=>{const sc=Math.max(w/img.width,h/img.height),sw=w/sc,sh=h/sc;ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y2,w,h);};
+            const label=(txt,x,y2,dark,align,alpha)=>{if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.font=`700 ${lblFs}px system-ui,-apple-system,sans-serif`;ctx.textAlign=align;ctx.lineJoin='round';ctx.lineWidth=Math.max(4,lblFs/6);ctx.strokeStyle=dark?'#000':'#fff';ctx.fillStyle=dark?'#fff':'#000';ctx.strokeText(txt,x,y2);ctx.fillText(txt,x,y2);ctx.restore();};
+            /* ---- statiskais slānis ---- */
+            const st=document.createElement('canvas');st.width=W;st.height=H;const sc2=st.getContext('2d');
+            sc2.fillStyle='#000';sc2.fillRect(0,0,W,H);
+            sc2.fillStyle='#fff';sc2.textBaseline='top';sc2.textAlign='center';sc2.font=`600 ${TFS}px system-ui,-apple-system,sans-serif`;
+            tLines.forEach((l,k)=>sc2.fillText(l,W/2,titleY+Math.round(k*TFS*1.3)+2));
+            sc2.fillRect(fx,fy,fw,imgH+2*FR);
+            if(hasDates){sc2.textBaseline='alphabetic';const by=datesY+DFS;
+                const drawDate=(lb,val,x,align)=>{sc2.textAlign='left';const lf=`500 ${Math.round(DFS*.72)}px system-ui,-apple-system,sans-serif`,vf=`500 ${DFS}px system-ui,-apple-system,sans-serif`;sc2.font=lf;const lw=sc2.measureText(lb).width+14;sc2.font=vf;const vw=sc2.measureText(val).width,tot=lw+vw,x0=align==='right'?x-tot:x;sc2.font=lf;sc2.fillStyle='#9a9a9a';sc2.fillText(lb,x0,by);sc2.font=vf;sc2.fillStyle='#fff';sc2.fillText(val,x0+lw,by);};
+                if(uThen)drawDate(thenTxt,uThen,fx+4,'left');
+                if(uNow)drawDate(nowTxt,uNow,fx+fw-4,'right');}
+            sc2.fillStyle='#4a4a4a';sc2.fillRect(fx,sy-3,fw,6);
+            /* ---- kadrs ---- */
+            const draw=p=>{
+                ctx.drawImage(st,0,0);
+                ctx.save();ctx.beginPath();ctx.rect(ix,iy,imgW,imgH);ctx.clip();
+                cover(i1,ix,iy,imgW,imgH);
+                const dx=ix+imgW*p/100;
+                ctx.save();ctx.beginPath();ctx.rect(dx,iy,ix+imgW-dx,imgH);ctx.clip();cover(i2,ix,iy,imgW,imgH);ctx.restore();
+                ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(dx-2.5,iy,5,imgH);ctx.fillStyle='#fff';ctx.fillRect(dx-1.5,iy,3,imgH);
+                if(showLabels){label(thenTxt,ix+imgW*.03,iy+imgH*.03+lblFs,thenDark,'left',Math.min(1,Math.max(0,(p-10)/12)));label(nowTxt,ix+imgW*.97,iy+imgH*.03+lblFs,nowDark,'right',Math.min(1,Math.max(0,(90-p)/12)));}
+                ctx.restore();
+                const kx=fx+fw*p/100;
+                ctx.fillStyle='#fff';ctx.fillRect(fx,sy-3,kx-fx,6);
+                ctx.beginPath();ctx.arc(kx,sy,18,0,7);ctx.fillStyle='#fff';ctx.fill();
+                ctx.beginPath();ctx.arc(kx,sy,16,0,7);ctx.fillStyle='#000';ctx.fill();
+                ctx.beginPath();ctx.arc(kx,sy,12,0,7);ctx.fillStyle='#fff';ctx.fill();
+            };
+            const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+            const pos=tm=>{if(tm<HOLD0)return 100;tm-=HOLD0;if(tm<SWEEP)return 100-100*ease(tm/SWEEP);tm-=SWEEP;if(tm<HOLD1)return 0;tm-=HOLD1;if(tm<SWEEP)return 100*ease(tm/SWEEP);return 100;};
+            /* ---- ieraksts ---- */
+            const mimes=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+            const mime=mimes.find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||'';
+            const bar=document.getElementById('videoProgressBar'),vm=document.getElementById('videoModal');
+            let rec,stream;
+            try{
+                document.body.appendChild(cv);draw(100);
+                stream=cv.captureStream(FPS);
+                rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:BPS}:{videoBitsPerSecond:BPS});
+            }catch(e){console.error(e);cv.remove();showToast(t('toasts','videoFailed'),'warning');return;}
+            const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+            const stopped=new Promise(res=>{rec.onstop=res;});
+            videoCancelled=false;bar.style.width='0%';vm.classList.add('active');
+            rec.start(250);
+            const t0=performance.now();
+            await new Promise(resolve=>{const tick=now=>{const tm=now-t0;draw(pos(tm));bar.style.width=Math.min(100,tm/TOTAL*100)+'%';if(videoCancelled||tm>=TOTAL){resolve();return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+            draw(100);
+            await new Promise(r=>setTimeout(r,200));
+            try{rec.stop();}catch(e){}
+            await stopped;
+            stream.getTracks().forEach(tr=>tr.stop());cv.remove();vm.classList.remove('active');
+            if(videoCancelled||!chunks.length){if(!videoCancelled)showToast(t('toasts','videoFailed'),'warning');return;}
+            const type=(rec.mimeType||mime||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';
+            const blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),dl=document.getElementById('download-link');
+            dl.href=url;dl.download='tad-un-tagad-video.'+ext;dl.click();
+            setTimeout(()=>URL.revokeObjectURL(url),15000);
+            if(navigator.vibrate)navigator.vibrate([50,100,50]);
+            showToast(t('toasts','savedVideo'));
         }
         function resetApp(){if(confirm(t('toasts','confirmReset'))){if(stream)stream.getTracks().forEach(t=>t.stop());isComparing=false;historicalInputUsed=false;modernInputOpened=false;bmcWidgetLoaded=false;document.getElementById('uploadSection').classList.remove('active');document.getElementById('uploadSection').style.pointerEvents='';document.getElementById('cameraContainer').classList.remove('active');document.getElementById('controlsPanel').style.display='none';document.getElementById('compareBtn').style.display='none';document.getElementById('saveBtn').style.display='none';closeSaveModal();resetSaveFields();document.getElementById('sliderComparison').classList.remove('active');document.getElementById('captureBtn').style.display='inline-flex';document.getElementById('resetBtn').style.display='inline-flex';document.getElementById('errorContainer').innerHTML='';document.getElementById('sliderHint').classList.remove('active');document.getElementById('statusPill').classList.remove('active');document.getElementById('opacityGroup').style.display='block';document.getElementById('zoomGroup').style.display='block';document.getElementById('viewfinder').style.display='block';document.getElementById('uploadModernGroup').style.display='none';const lang=document.documentElement.getAttribute('data-lang'),ct=document.getElementById('compareBtnText');ct.textContent=ct.getAttribute('data-'+lang);historicalImage=null;capturedImageData=null;currentZoom=1;document.getElementById('opacitySlider').value=50;document.getElementById('opacityValue').textContent='50%';document.getElementById('zoomSlider').value=100;document.getElementById('zoomValue').textContent='1.0x';document.getElementById('historicalInput').value='';document.getElementById('modernInput').value='';document.getElementById('video-feed').style.transform='scale(1)';}}
         document.body.addEventListener('touchmove',function(e){if(e.target.closest('.camera-container'))e.preventDefault();},{passive:false});

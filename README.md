@@ -13,7 +13,8 @@ https://didthislv.github.io/tad-un-tagad/
 - 📷 **Photo capture** - Capture the "now" photo in the same resolution as the historical image
 - 🔄 **Comparison mode** - Interactive slider between the historical and new photo
 - 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only. The "THEN" / "NOW" labels can be switched off
-- 🎞️ **Interactive export** - Save a single self-contained HTML file with a draggable then/now slider, like the Compare mode, with an optional title and the dates when the "Then" and "Today" photos were taken (animated video export coming soon)
+- 🎞️ **Interactive export** - Save a single self-contained HTML file with a draggable then/now slider, like the Compare mode, with an optional title and the dates when the "Then" and "Today" photos were taken
+- 🎬 **Animated video export** - Save a ~9 second video (MP4 where the browser supports it, otherwise WebM) in which the slider sweeps from "Then" to "Today" and back, ready to post on social networks
 - 📳 **Haptic feedback** - Vibration confirmations on mobile devices
 - 🌗 **Light / dark theme** - Toggle with a button
 - 🌐 **Language support** - Latvian (LV) and English (EN)
@@ -63,7 +64,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v4.4
+© didthis.lv 2026 v4.5
 
 ---
 
@@ -86,7 +87,8 @@ https://didthislv.github.io/tad-un-tagad/
 - 📷 **Foto uzņemšana** - Uzņem "tagad" attēlu tādā pašā izšķirtspējā kā vēsturiskais
 - 🔄 **Salīdzināšanas režīms** - Interaktīvs slaideris starp vēsturisko un jauno foto
 - 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu. Uzrakstus "TAD" un "TAGAD" var izslēgt
-- 🎞️ **Interaktīvais eksports** - Saglabā vienu pašpietiekamu HTML failu ar bīdāmu tad/tagad slīdni, kā režīmā "Salīdzināt", ar neobligātu aprakstu un datumiem, kad uzņemti "Tad" un "Tagad" foto (animēts video drīzumā)
+- 🎞️ **Interaktīvais eksports** - Saglabā vienu pašpietiekamu HTML failu ar bīdāmu tad/tagad slīdni, kā režīmā "Salīdzināt", ar neobligātu aprakstu un datumiem, kad uzņemti "Tad" un "Tagad" foto
+- 🎬 **Animētā video eksports** - Saglabā ~9 sekunžu video (MP4, ja pārlūks to atbalsta, citādi WebM), kurā slīdnis pats pārvelkas no "Tad" uz "Tagad" un atpakaļ, gatavu publicēšanai sociālajos tīklos
 - 📳 **Haptiskā atgriezeniskā saite** - Vibrācijas apstiprinājumi mobilajās ierīcēs
 - 🌗 **Gaišā / tumšā tēma** - Pārslēdzama ar pogu
 - 🌐 **Valodu atbalsts** - Latviešu (LV) un angļu (EN) valoda
@@ -136,4 +138,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v4.4
+© didthis.lv 2026 v4.5
