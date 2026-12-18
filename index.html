@@ -223,21 +223,25 @@
         .loading-dots span:nth-child(2){animation-delay:0.2s}.loading-dots span:nth-child(3){animation-delay:0.4s}
         @keyframes loadDot{0%,80%,100%{opacity:0.2;transform:scale(0.8)}40%{opacity:1;transform:scale(1.2)}}
 
-        .save-modal{max-width:360px;text-align:center}
-        .save-options{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-        .save-option{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);color:var(--text-primary);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;transition:all 0.25s ease;touch-action:manipulation}
+        .save-modal{max-width:360px;text-align:center;padding:12px 12px 10px;border-radius:16px;max-height:96vh;max-height:96dvh}
+        #saveModal{padding:8px}
+        .save-modal h2{font-size:0.95rem;margin:0 30px 0}
+        .save-modal .info-subtitle{margin-bottom:8px;font-size:0.64rem}
+        .save-modal .info-close{top:8px;right:8px;width:24px;height:24px;font-size:12px}
+        .save-options{display:flex;flex-direction:column;gap:5px}
+        .save-option{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--border);color:var(--text-primary);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;transition:all 0.25s ease;touch-action:manipulation}
         .save-option:hover{border-color:var(--accent-1);box-shadow:0 0 12px var(--accent-glow)}
         .save-option:active{transform:scale(0.97)}
-        .save-option .so-icon{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:var(--pill-bg);display:flex;align-items:center;justify-content:center;gap:2px}
+        .save-option .so-icon{flex-shrink:0;width:32px;height:32px;border-radius:8px;background:var(--pill-bg);display:flex;align-items:center;justify-content:center;gap:2px}
         .save-option .so-icon span{display:block;border-radius:2px;background:linear-gradient(135deg,var(--accent-1),var(--accent-3))}
-        .so-icon.side span{width:12px;height:18px}
-        .so-icon.stack{flex-direction:column}.so-icon.stack span{width:20px;height:8px}
-        .so-icon.single span{width:20px;height:20px;background:var(--accent-3)}
-        .save-option .so-text{display:flex;flex-direction:column;gap:2px}
-        .save-option .so-title{font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:600}
-        .save-option .so-desc{font-size:0.65rem;color:var(--text-muted)}
-        .save-labels-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);cursor:pointer;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;font-weight:500;color:var(--text-primary)}
-        .save-labels-toggle small{display:block;font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:400;color:var(--text-muted);margin-top:2px}
+        .so-icon.side span{width:9px;height:14px}
+        .so-icon.stack{flex-direction:column}.so-icon.stack span{width:15px;height:6px}
+        .so-icon.single span{width:15px;height:15px;background:var(--accent-3)}
+        .save-option .so-text{display:flex;flex-direction:column;gap:1px;line-height:1.2}
+        .save-option .so-title{font-family:'Space Grotesk',sans-serif;font-size:0.76rem;font-weight:600}
+        .save-option .so-desc{font-size:0.6rem;color:var(--text-muted)}
+        .save-labels-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:6px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--border);cursor:pointer;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.75rem;font-weight:500;color:var(--text-primary)}
+        .save-labels-toggle small{display:block;font-family:'Inter',sans-serif;font-size:0.58rem;font-weight:400;color:var(--text-muted);margin-top:0;line-height:1.25}
         .save-labels-toggle input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:40px;height:22px;border-radius:50px;background:var(--slider-track-vis);border:1px solid var(--border);position:relative;cursor:pointer;transition:background 0.3s ease}
         .save-labels-toggle input::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--text-secondary);transition:all 0.3s ease}
         .save-labels-toggle input:checked{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-color:transparent}
@@ -245,14 +249,14 @@
         .so-icon i{font-size:1.05rem;background:linear-gradient(135deg,var(--accent-1),var(--accent-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
         .save-option[disabled]{opacity:0.45;cursor:not-allowed;pointer-events:none}
         .save-option .so-badge{margin-left:auto;flex-shrink:0;font-size:0.58rem;font-weight:600;padding:3px 8px;border-radius:50px;background:var(--pill-bg);color:var(--text-muted)}
-        .save-fields{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--border);text-align:left}
-        .save-fields-title{font-family:'Space Grotesk',sans-serif;font-size:0.72rem;font-weight:600;color:var(--accent-2);margin-bottom:8px}
-        .save-field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;margin-bottom:8px}
-        .save-field>span{font-size:0.62rem;color:var(--text-muted)}
-        .save-field input{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);font-family:'Inter',sans-serif;font-size:16px;outline:none;transition:border-color 0.25s ease}
+        .save-fields{margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--glass);border:1px solid var(--border);text-align:left}
+        .save-fields-title{font-family:'Space Grotesk',sans-serif;font-size:0.68rem;font-weight:600;color:var(--accent-2);margin-bottom:5px}
+        .save-field{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;margin-bottom:5px}
+        .save-field>span{font-size:0.58rem;color:var(--text-muted)}
+        .save-field input{width:100%;padding:6px 9px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-primary);font-family:'Inter',sans-serif;font-size:16px;outline:none;transition:border-color 0.25s ease}
         .save-field input:focus{border-color:var(--accent-1);box-shadow:0 0 8px var(--accent-glow)}
         .save-field input::placeholder{color:var(--text-muted)}
-        .save-field-row{display:flex;gap:10px}
+        .save-field-row{display:flex;gap:8px}.save-field-row .save-field{margin-bottom:0}
         .save-fields small{display:block;font-size:0.6rem;color:var(--text-muted)}
         canvas{display:none}#download-link{display:none}
         @media(max-width:768px){.action-buttons{flex-direction:column}.btn{width:100%;justify-content:center}}
@@ -325,7 +329,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v4.1</div>
+            <div class="info-version">© didthis.lv 2026 v4.2</div>
         </div>
     </div>
     
@@ -410,7 +414,7 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v4.1</span>
+                <span>© didthis.lv 2026 v4.2</span>
             </div>
         </footer>
     </div>
@@ -447,13 +451,12 @@
                 <input type="checkbox" id="saveLabelsToggle" checked>
             </label>
             <div class="save-fields">
-                <div class="save-fields-title" data-lv="Apraksts (interaktīvajam HTML)" data-en="Description (interactive HTML)">Apraksts (interaktīvajam HTML)</div>
+                <div class="save-fields-title" data-lv="Apraksts interaktīvajam HTML · neobligāti" data-en="Interactive HTML description · optional">Apraksts interaktīvajam HTML · neobligāti</div>
                 <label class="save-field"><span data-lv="Kas ir attēlā" data-en="What is in the photo">Kas ir attēlā</span><input type="text" id="saveTitle" maxlength="120" autocomplete="off"></label>
                 <div class="save-field-row">
                     <label class="save-field"><span data-lv="Kad bildēts “Tad”" data-en="When “Then” was taken">Kad bildēts “Tad”</span><input type="text" id="saveThenDate" maxlength="40" autocomplete="off"></label>
                     <label class="save-field"><span data-lv="Kad bildēts “Tagad”" data-en="When “Today” was taken">Kad bildēts “Tagad”</span><input type="text" id="saveNowDate" maxlength="40" autocomplete="off"></label>
                 </div>
-                <small data-lv="Visi lauki nav obligāti" data-en="All fields are optional">Visi lauki nav obligāti</small>
             </div>
         </div>
     </div>
