@@ -13,6 +13,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 📷 **Photo capture** - Capture the "now" photo in the same resolution as the historical image
 - 🔄 **Comparison mode** - Interactive slider between the historical and new photo
 - 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only. The "THEN" / "NOW" labels can be switched off
+- 🎞️ **Interactive export** - Save a single self-contained HTML file with a draggable then/now slider, like the Compare mode (animated video export coming soon)
 - 📳 **Haptic feedback** - Vibration confirmations on mobile devices
 - 🌗 **Light / dark theme** - Toggle with a button
 - 🌐 **Language support** - Latvian (LV) and English (EN)
@@ -62,7 +63,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v3.0
+© didthis.lv 2026 v4.0
 
 ---
 
@@ -85,6 +86,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 📷 **Foto uzņemšana** - Uzņem "tagad" attēlu tādā pašā izšķirtspējā kā vēsturiskais
 - 🔄 **Salīdzināšanas režīms** - Interaktīvs slaideris starp vēsturisko un jauno foto
 - 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu. Uzrakstus "TAD" un "TAGAD" var izslēgt
+- 🎞️ **Interaktīvais eksports** - Saglabā vienu pašpietiekamu HTML failu ar bīdāmu tad/tagad slīdni, kā režīmā "Salīdzināt" (animēts video drīzumā)
 - 📳 **Haptiskā atgriezeniskā saite** - Vibrācijas apstiprinājumi mobilajās ierīcēs
 - 🌗 **Gaišā / tumšā tēma** - Pārslēdzama ar pogu
 - 🌐 **Valodu atbalsts** - Latviešu (LV) un angļu (EN) valoda
@@ -134,4 +136,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v3.0
+© didthis.lv 2026 v4.0
