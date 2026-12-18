@@ -63,7 +63,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v4.3
+© didthis.lv 2026 v4.4
 
 ---
 
@@ -136,4 +136,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v4.3
+© didthis.lv 2026 v4.4

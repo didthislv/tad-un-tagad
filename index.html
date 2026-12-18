@@ -330,7 +330,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v4.3</div>
+            <div class="info-version">© didthis.lv 2026 v4.4</div>
         </div>
     </div>
     
@@ -415,7 +415,7 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v4.3</span>
+                <span>© didthis.lv 2026 v4.4</span>
             </div>
         </footer>
     </div>
@@ -613,8 +613,18 @@ function mv(e){var q=c.getBoundingClientRect();set((e.clientX-q.left)/q.width*10
 function up(){c.onpointermove=null;}
 c.addEventListener('pointerdown',function(e){try{c.setPointerCapture(e.pointerId);}catch(x){}mv(e);c.onpointermove=mv;});
 c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
-r.addEventListener('input',function(){set(parseFloat(r.value));});
+var raf=0;
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+function hint(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var D=2400,A=14,t0=null;
+function f(ts){if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/D);set(50+A*Math.sin(3*Math.PI*u)*(1-0.4*u));if(u<1){raf=requestAnimationFrame(f);}else{raf=0;set(50);}}
+raf=requestAnimationFrame(f);
+}
+r.addEventListener('input',function(){stop();set(parseFloat(r.value));});
+document.addEventListener('pointerdown',stop);document.addEventListener('keydown',stop);
 set(50);
+window.addEventListener('load',function(){setTimeout(hint,500);});
 })();
 <\/script></body></html>`;
             const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),dl=document.getElementById('download-link');
