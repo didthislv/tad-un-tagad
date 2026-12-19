@@ -1,0 +1,92 @@
+# 🖼️ Galerija (portfolio) — `portfolio.html`
+
+Lapa, kurā vienuviet redzami visi tavi saglabātie "Tad un Tagad" interaktīvie salīdzinājumi. Katrs ir kartīte ar savu slīdni, virsrakstu un datumiem. Faili var atrasties **mapē `galerija/` un jebkurā tās apakšmapē**, un galerija atrod tos visus.
+
+## 1. Ātri pamēģināt savā ierīcē (bez publicēšanas)
+
+1. Atver `portfolio.html` pārlūkā.
+2. Nospied **Pievienot** vai **ievelc** lapā vienu vai vairākus lietotnē saglabātos `.html` failus.
+3. Kartītes parādās uzreiz un **paliek pārlūkā** arī pēc lapas aizvēršanas.
+
+Šādi pievienotās kartītes ir atzīmētas ar zīmi **Lokāli**, un tās redz tikai tu, tikai šajā pārlūkā. Noņemt var ar miskastes pogu, un pats fails netiek dzēsts.
+
+## 2. Publiskā galerija (redz visi)
+
+Lapu un failus ievieto tur, kur atrodas lietotne, piemēram, GitHub repozitorijā `tad-un-tagad`. Mapē `galerija/` vari veidot **cik vēlies apakšmapju**:
+
+```
+tad-un-tagad/
+├── index.html              ← lietotne
+├── portfolio.html          ← galerija
+└── galerija/
+    ├── tad-un-tagad-20261220-0900.html          ← bez mapes
+    ├── riga/
+    │   ├── tad-un-tagad-ratslaukums-riga-20261219-1628.html
+    │   └── tad-un-tagad-brivibas-piemineklis-20261219-1630.html
+    └── jelgava/
+        └── vecpilseta/
+            └── tad-un-tagad-vecrigas-iela-20261219-1628.html
+```
+
+**Apakšmapes kļūst par kategorijām.** Pirmās līmeņa mapes nosaukums (`riga`, `jelgava`) parādās kā filtra poga virs kartītēm ("Visi", "Riga", "Jelgava") un kā maza birka uz kartītes. Apakšmapes zem tām (`jelgava/vecpilseta`) tiek ieskaitītas augšējā kategorijā. Ja apakšmapju nav, filtra pogu nav.
+
+**Kā galerija atrod failus** (tiek izmantots pirmais variants, kas dod rezultātu):
+
+1. **`galerija/galerija.json`**, ja tāds ir. Tu pats nosaki, kas un kādā secībā tiek rādīts. Ceļi var būt arī ar apakšmapēm:
+   ```json
+   [
+     "riga/tad-un-tagad-ratslaukums-riga-20261219-1628.html",
+     {
+       "file": "jelgava/vecpilseta/tad-un-tagad-vecrigas-iela-20261219-1628.html",
+       "title": "Jelgavas vecpilsēta",
+       "then": "1938",
+       "now": "2026"
+     }
+   ]
+   ```
+   Ar objektu (`title`, `then`, `now`) vari pārrakstīt virsrakstu un datumus.
+2. **GitHub** (automātiski, ja lapa atrodas uz `github.io`): lapa vienā pieprasījumā nolasa visu repozitorija failu koku un paņem visus `.html` failus no `galerija/` un tās apakšmapēm. Ja lapa atrodas uz tava paša domēna, bet faili ir GitHub repozitorijā, norādi to iestatījumos: `github:'didthislv/tad-un-tagad'`.
+3. **Servera mapju saraksts** (parasti tas ir Apache/nginx `autoindex`). Galerija mēģina nolasīt mapju sarakstu līdz 4 līmeņiem dziļi. GitHub Pages mapju sarakstu nerāda, tāpēc tur tiek izmantots 1. vai 2. variants.
+
+Faili `index.html` un `galerija.json` netiek rādīti kā kartītes.
+
+> ⚠️ Galerija ielādē failus ar `fetch`, tāpēc publiskā daļa strādā tikai tad, kad lapa ir atvērta no `https://…` adreses. Ja `portfolio.html` atver kā failu datorā (`file://…`), tiek rādīta tikai 1. daļa (poga "Pievienot").
+>
+> ⚠️ GitHub koks atjaunojas uzreiz, bet GitHub Pages publicēšana aizņem 1–2 minūtes. Šajā laikā jaunais fails galerijā vēl nav pieejams un netiek rādīts. Pēc lapas atjaunošanas tas parādīsies.
+>
+> ⚠️ GitHub interfeiss bez pieslēgšanās atļauj ap 60 pieprasījumu stundā no vienas interneta adreses. Galerija izmanto vienu pieprasījumu uz lapas atvēršanu. Ja limits tiek pārsniegts, izmanto `galerija.json`.
+
+## Kā ievietot jaunu salīdzinājumu
+
+1. Lietotnē uzņem salīdzinājumu, izvēlies **Saglabāt → Interaktīvs (HTML)** un pēc vēlēšanās ieraksti virsrakstu un datumus.
+2. Fails saglabājas ar unikālu nosaukumu: `tad-un-tagad-<virsraksts>-<datums>-<laiks>.html`.
+3. Augšupielādē to GitHub repozitorija mapē `galerija/` vai kādā no tās apakšmapēm: GitHub lapā **Add file → Upload files**, kas der arī telefonā. Jaunu apakšmapi var izveidot, augšupielādes laukā norādot ceļu, piemēram, `galerija/riga/`.
+4. Pēc 1–2 minūtēm tas parādās galerijā.
+
+## Ko galerija protī
+
+- Katrai kartītei savs slīdnis: velc ar pirkstu vai peli, vai izmanto slīdni zem attēla. Kad kartīte nonāk redzamībā, slīdnis viegli pakustas, lai būtu skaidrs, ka to var vilkt. Vertikālā ritināšana uz telefona netiek bloķēta.
+- Poga ar paplašināšanas ikonu atver **lielu skatu** (aizver ar ✕, klikšķi ārpusē vai Esc).
+- **Ielāde pēc vajadzības:** faili tiek ielādēti tikai tad, kad kartīte tuvojas ekrānam. Tāpēc galerija atveras ātri arī ar simtiem failu, un līdz tam kartītes vietā redzams pelēks laukums.
+- Kartītē tiek rādīts virsraksts un datumi **Tad** un **Tagad**. Ja virsraksta nav, tiek rādīts datums no faila nosaukuma.
+- Tāds pats izskats un pārslēgi kā lietotnei: **LV / EN** un **gaišā / tumšā tēma** (izvēle tiek atcerēta).
+- Ja fails nav lietotnes saglabāts interaktīvais HTML, galerija to nepievieno un parāda paziņojumu. Tas pats fails otrreiz netiek pievienots.
+- Pievienojot failus, no tiem tiek nolasīti tikai abi attēli, virsraksts un datumi. Nekādi faila skripti netiek izpildīti.
+
+## Ko mainīt pašam
+
+Viss atrodas `portfolio.html` sākumā (meklē ar Ctrl+F):
+
+| Meklē | Ko maina |
+|---|---|
+| `const CONFIG={` | **Mape** (`folder`), **saraksta fails** (`manifest`), GitHub nolasīšana (`githubAuto`, `github`), slīdņa pakustināšana (`nudge`, `nudgeAmp`) |
+| `[data-theme="dark"]` / `[data-theme="light"]` | Visas krāsas (tumšā un gaišā tēma): fons, akcenti `--a1..a3`, "Tad" un "Tagad" tabletes |
+| `:root{--maxw:1240px;--card-min:340px;--gap:24px}` | Lapas maksimālais platums, kartītes minimālais platums (mazāks = vairāk kolonnu) un atstarpe starp kartītēm |
+| `.fchip{` | Kategoriju filtra pogu izskats |
+| `.card{` | Kartītes izskats (noapaļojums, polsterējums) |
+| `const I18N=` | Visi lapas teksti latviski un angliski |
+| `<footer>` | Lapas kājene un saite uz didthis.lv |
+
+## Kas vēl ir mainījies lietotnē
+
+Interaktīvā HTML faila **nosaukums** vairs nav vienmēr `tad-un-tagad-interaktivs.html`, bet sastāv no virsraksta un laika zīmoga. Citas lietotnes funkcijas nav mainītas.
