@@ -65,11 +65,13 @@ Faili `index.html` un `galerija.json` netiek rādīti kā kartītes.
 
 ## Ko galerija protī
 
-- Katrai kartītei savs slīdnis: velc ar pirkstu vai peli, vai izmanto slīdni zem attēla. Kad kartīte nonāk redzamībā, slīdnis viegli pakustas, lai būtu skaidrs, ka to var vilkt. Vertikālā ritināšana uz telefona netiek bloķēta.
+- Katrai kartītei savs slīdnis: velc ar pirkstu vai peli, vai izmanto slīdni zem attēla. Vertikālā ritināšana uz telefona netiek bloķēta.
+- **Slīdņa pakustināšana** pēc noklusējuma notiek tikai **pirmajai kartītei sarakstā** un tikai vienu reizi, kad lapa atveras. Iestatījumā `nudge` vari izvēlēties: `'first'` (tikai pirmā), `'all'` (visas) vai `'none'` (nekur).
+- **Izskats** ir tāds pats kā eksportētajiem HTML failiem: melns fons, plāns balts rāmis ap attēlu, virsraksts virs tā, datumi un balts slīdnis zem tā. Tēmu pārslēdzējs maina uz pretēju variantu (balts fons ar melnu rāmi). Lapa neizmanto ārējus fontus vai ikonu bibliotēkas, tāpēc tā ielādējas ātrāk un darbojas arī bez šiem resursiem.
 - Poga ar paplašināšanas ikonu atver **lielu skatu** (aizver ar ✕, klikšķi ārpusē vai Esc).
 - **Ielāde pēc vajadzības:** faili tiek ielādēti tikai tad, kad kartīte tuvojas ekrānam. Tāpēc galerija atveras ātri arī ar simtiem failu, un līdz tam kartītes vietā redzams pelēks laukums.
 - Kartītē tiek rādīts virsraksts un datumi **Tad** un **Tagad**. Ja virsraksta nav, tiek rādīts datums no faila nosaukuma.
-- Tāds pats izskats un pārslēgi kā lietotnei: **LV / EN** un **gaišā / tumšā tēma** (izvēle tiek atcerēta).
+- Pārslēgi **LV / EN** un **tumšā / gaišā tēma** (izvēle tiek atcerēta).
 - Ja fails nav lietotnes saglabāts interaktīvais HTML, galerija to nepievieno un parāda paziņojumu. Tas pats fails otrreiz netiek pievienots.
 - Pievienojot failus, no tiem tiek nolasīti tikai abi attēli, virsraksts un datumi. Nekādi faila skripti netiek izpildīti.
 
@@ -79,11 +81,12 @@ Viss atrodas `portfolio.html` sākumā (meklē ar Ctrl+F):
 
 | Meklē | Ko maina |
 |---|---|
-| `const CONFIG={` | **Mape** (`folder`), **saraksta fails** (`manifest`), GitHub nolasīšana (`githubAuto`, `github`), slīdņa pakustināšana (`nudge`, `nudgeAmp`) |
-| `[data-theme="dark"]` / `[data-theme="light"]` | Visas krāsas (tumšā un gaišā tēma): fons, akcenti `--a1..a3`, "Tad" un "Tagad" tabletes |
+| `const CONFIG={` | **Mape** (`folder`), **saraksta fails** (`manifest`), GitHub nolasīšana (`githubAuto`, `github`), slīdņa pakustināšana (`nudge`: `'first'`, `'all'` vai `'none'`; `nudgeAmp`: kustības apjoms) |
+| `[data-theme="dark"]` / `[data-theme="light"]` | Visas krāsas katrai tēmai: fons `--bg`, teksts `--fg`, rāmis `--frame`, slīdņa līnija `--track` un aizpildījums `--fill`, bumbulis `--thumb` |
 | `:root{--maxw:1240px;--card-min:340px;--gap:24px}` | Lapas maksimālais platums, kartītes minimālais platums (mazāks = vairāk kolonnu) un atstarpe starp kartītēm |
+| `.frame{padding:2px}` | **Rāmja biezums** ap attēlu (tāpat kā eksportētajos failos) |
 | `.fchip{` | Kategoriju filtra pogu izskats |
-| `.card{` | Kartītes izskats (noapaļojums, polsterējums) |
+| `.cap{` / `.dt{` | Virsraksta un datumu rindas teksta izmērs |
 | `const I18N=` | Visi lapas teksti latviski un angliski |
 | `<footer>` | Lapas kājene un saite uz didthis.lv |
 
