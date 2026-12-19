@@ -15,6 +15,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only. The "THEN" / "NOW" labels can be switched off
 - 🎞️ **Interactive export** - Save a single self-contained HTML file with a draggable then/now slider, like the Compare mode, with an optional title and the dates when the "Then" and "Today" photos were taken
 - 🎬 **Animated video export** - Save a ~9 second video (MP4 where the browser supports it, otherwise WebM) in which the slider sweeps from "Then" to "Today" and back, ready to post on social networks
+- 🖼️ **Gallery page** - `portfolio.html` shows many saved interactive files as cards with their own sliders; add files by drag and drop, or publish them from the `galerija/` folder (see PORTFOLIO.md)
 - 📳 **Haptic feedback** - Vibration confirmations on mobile devices
 - 🌗 **Light / dark theme** - Toggle with a button
 - 🌐 **Language support** - Latvian (LV) and English (EN)
@@ -64,7 +65,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v4.5
+© didthis.lv 2026 v4.6
 
 ---
 
@@ -89,6 +90,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu. Uzrakstus "TAD" un "TAGAD" var izslēgt
 - 🎞️ **Interaktīvais eksports** - Saglabā vienu pašpietiekamu HTML failu ar bīdāmu tad/tagad slīdni, kā režīmā "Salīdzināt", ar neobligātu aprakstu un datumiem, kad uzņemti "Tad" un "Tagad" foto
 - 🎬 **Animētā video eksports** - Saglabā ~9 sekunžu video (MP4, ja pārlūks to atbalsta, citādi WebM), kurā slīdnis pats pārvelkas no "Tad" uz "Tagad" un atpakaļ, gatavu publicēšanai sociālajos tīklos
+- 🖼️ **Galerijas lapa** - `portfolio.html` parāda daudzus saglabātos interaktīvos failus kā kartītes ar savu slīdni; failus var pievienot ar vilkšanu vai publicēt no mapes `galerija/` (skat. PORTFOLIO.md)
 - 📳 **Haptiskā atgriezeniskā saite** - Vibrācijas apstiprinājumi mobilajās ierīcēs
 - 🌗 **Gaišā / tumšā tēma** - Pārslēdzama ar pogu
 - 🌐 **Valodu atbalsts** - Latviešu (LV) un angļu (EN) valoda
@@ -138,4 +140,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v4.5
+© didthis.lv 2026 v4.6

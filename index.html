@@ -332,7 +332,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v4.5</div>
+            <div class="info-version">© didthis.lv 2026 v4.6</div>
         </div>
     </div>
     
@@ -417,7 +417,7 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v4.5</span>
+                <span>© didthis.lv 2026 v4.6</span>
             </div>
         </footer>
     </div>
@@ -637,7 +637,8 @@ window.addEventListener('load',function(){setTimeout(hint,500);});
 })();
 <\/script></body></html>`;
             const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),dl=document.getElementById('download-link');
-            dl.href=url;dl.download='tad-un-tagad-interaktivs.html';dl.click();
+            const slug=uTitle.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40),dn=new Date(),z2=n=>String(n).padStart(2,'0'),stamp=''+dn.getFullYear()+z2(dn.getMonth()+1)+z2(dn.getDate())+'-'+z2(dn.getHours())+z2(dn.getMinutes());
+            dl.href=url;dl.download='tad-un-tagad-'+(slug?slug+'-':'')+stamp+'.html';dl.click();
             setTimeout(()=>URL.revokeObjectURL(url),10000);
             if(navigator.vibrate)navigator.vibrate([50,100,50]);
             showToast(t('toasts','savedHtml'));
