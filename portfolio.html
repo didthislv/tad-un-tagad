@@ -26,6 +26,10 @@ h1{font-size:clamp(1.15rem,3vw,1.5rem);font-weight:700;letter-spacing:-.01em;lin
 .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 .82rem var(--font);padding:10px 18px;border-radius:50px;color:var(--btn-fg);background:var(--btn-bg);touch-action:manipulation;transition:opacity .2s}
 .btn:hover{opacity:.85}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--fg);opacity:1}
+.fnote{display:none;margin-bottom:16px;padding:10px 14px;border:1px dashed var(--mut);font-size:.76rem;line-height:1.5;color:var(--mut)}
+.fnote.show{display:block}
 .ibtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:.95rem;transition:border-color .2s;touch-action:manipulation}
 .ibtn:hover{border-color:var(--fg)}
 .seg{display:inline-flex;border-radius:50px;border:1px solid var(--line);padding:3px}
@@ -100,16 +104,19 @@ footer a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--mut)
     <a class="brand" href="./"><div class="logo"><svg viewBox="80 185 452 490" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,429.458 c 0,47.264 38.365,85.629 85.629,85.629 47.264,0 85.629,-38.365 85.629,-85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 163.392,429.458 c 0,78.774 63.936,142.715 142.715,142.715 32.116,0 61.765,-10.627 85.619,-28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 220.478,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,315.286 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 248.684"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,248.684 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,191.598 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,248.684 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,248.684 V 191.598"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,191.598 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,191.598 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,248.684 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 c 47.264,0 85.629,-38.365 85.629,-85.629 0,-47.264 -38.365,-85.629 -85.629,-85.629 -43.44,0 -85.629,38.365 -85.629,85.629"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 448.822,429.458 c 0,-78.774 -63.941,-142.715 -142.715,-142.715 -32.116,0 -61.765,10.627 -85.624,28.553"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 220.478,543.63 v 66.597"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 391.736,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 448.822,429.458 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 163.392,610.227 H 87.274"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 87.274,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 87.274,667.313 H 296.591"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 296.591,610.227 H 220.478"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 391.736,610.227 h -76.118"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 315.618,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 296.591,610.227 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 315.618,667.313 H 524.935"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="M 524.935,667.313 V 610.227"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 524.935,610.227 h -76.113"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,286.743 v 57.086"/><path fill="none" stroke="#6c5ce7" stroke-width="4.33" stroke-linecap="round" stroke-linejoin="round" d="m 306.107,515.087 v 57.086"/><path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="3.36" d="m 281.937,567.365 c -18.693,-3.298 -39.337,-11.862 -55.874,-23.176 -10.335,-7.072 -27.732,-24.506 -34.916,-34.991 -8.344,-12.179 -16.814,-30.622 -20.73,-45.14 l -3.399,-12.6 -0.313,-101.571 c -0.22,-71.234 -0.659,-101.988 -1.472,-102.967 -0.915,-1.103 -8.949,-1.396 -38.277,-1.396 H 89.839 v -25.542 -25.542 h 102.169 102.169 v 25.542 25.542 h -37.119 c -30.522,0 -37.338,0.265 -38.355,1.49 -0.925,1.115 -1.153,25.992 -0.904,98.71 0.332,97.089 0.336,97.231 2.727,105.734 10.136,36.043 37.497,60.074 74.57,65.495 l 8.659,1.266 v 25.42 25.42 l -6.652,-0.096 c -3.658,-0.053 -10.483,-0.772 -15.166,-1.598 z"/><path fill="#6c5ce7" stroke="#6c5ce7" stroke-width="2.21" d="m 318.654,638.767 v -26.074 h 37.781 37.781 v -96.36 c 0,-83.766 -0.221,-97.432 -1.686,-104.563 -7.673,-37.337 -38.947,-65.842 -76.803,-70.006 l -6.652,-0.732 v -25.99 -25.99 l 6.652,0.663 c 3.658,0.364 10.662,1.373 15.564,2.24 53.265,9.431 96.881,50.153 110.277,102.96 4.487,17.686 4.797,25.72 4.797,124.08 v 93.697 h 37.781 37.781 v 26.074 26.074 H 420.291 318.654 Z"/></svg></div><div><h1 data-i18n="appName">Tad un Tagad</h1><div class="sub" data-i18n="gallery">Galerija</div></div></a>
     <div class="actions">
       <button class="btn" id="addBtn"><span data-ico="plus"></span><span data-i18n="add">Pievienot</span></button>
+      <button class="btn ghost" id="dirBtn"><span data-ico="folder"></span><span data-i18n="openDir">Atvērt mapi</span></button>
       <div class="seg" id="langSeg"><button data-l="lv">LV</button><button data-l="en">EN</button></div>
       <button class="ibtn" id="themeBtn" aria-label="Theme"></button>
     </div>
   </header>
   <div class="bar"><div class="count" id="count"></div><div class="note" id="note" data-i18n="localNote"></div></div>
+  <div class="fnote" id="fileNote" data-i18n="fileMode"></div>
   <div class="filters" id="filters"></div>
   <main class="grid" id="grid"></main>
   <footer>© <a href="https://didthis.lv">didthis.lv</a> 2026</footer>
 </div>
 <input type="file" id="file" accept=".html,.htm,text/html" multiple hidden>
+<input type="file" id="dir" webkitdirectory multiple hidden>
 <div class="drop" id="drop"><div><span data-ico="upload"></span><span data-i18n="drop">Ievelc HTML failus šeit</span></div></div>
 <div class="lbx" id="lbx"><button class="ibtn x" id="lbxClose" aria-label="Close" data-ico="x"></button><div class="inner" id="lbxInner"></div></div>
 <div class="toast" id="toast"></div>
@@ -124,7 +131,7 @@ const CONFIG={
   nudgeAmp:12                         // pakustināšanas amplitūda (%)
 };
 /* ===== IKONAS ===== */
-const ICONS={plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICONS={plus:'<path d="M12 5v14M5 12h14"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'};
 const ico=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
 function paintIcons(root){(root||document).querySelectorAll('[data-ico]').forEach(e=>{if(!e.dataset.done){e.insertAdjacentHTML('afterbegin',ico(e.dataset.ico));e.dataset.done='1'}})}
 /* ===== TEKSTI ===== */
@@ -132,14 +139,16 @@ const I18N={
  lv:{appName:'Tad un Tagad',gallery:'Galerija',add:'Pievienot',then:'Tad',now:'Tagad',drop:'Ievelc HTML failus šeit',
   count:n=>n===1?'1 salīdzinājums':n+' salīdzinājumi',empty:'Galerija ir tukša',
   emptyText:'Nospied “Pievienot” vai ievelc šeit lietotnē saglabātos interaktīvos HTML failus. Vari pievienot vairākus uzreiz.',
-  localNote:'Ar zīmi “Lokāli” atzīmētie faili ir redzami tikai šajā ierīcē. Lai publicētu, ieliec failus mapē “galerija”.',
+  localNote:'Ar zīmi “Lokāli” atzīmētie faili ir redzami tikai šajā ierīcē. Lai publicētu, ieliec failus mapē “galerija”.',openDir:'Atvērt mapi',
+  fileMode:'Lapa ir atvērta kā fails, tāpēc pārlūks neļauj automātiski nolasīt mapi “galerija”. Nospied “Atvērt mapi” un izvēlies mapi “galerija” (apakšmapes tiks ņemtas līdzi) vai palaid lapu no tīmekļa servera.',
   local:'Lokāli',expand:'Palielināt',remove:'Noņemt',removed:'Noņemts',
   added:n=>n===1?'Pievienots 1 fails':'Pievienoti '+n+' faili',dup:'Šis fails jau ir pievienots',
   bad:n=>'Nav atpazīts lietotnes HTML fails: '+n,notHtml:'Der tikai .html faili',confirm:'Noņemt šo salīdzinājumu no šīs ierīces?',all:'Visi'},
  en:{appName:'Then and Today',gallery:'Gallery',add:'Add',then:'Then',now:'Today',drop:'Drop HTML files here',
   count:n=>n===1?'1 comparison':n+' comparisons',empty:'The gallery is empty',
   emptyText:'Press “Add” or drop the interactive HTML files saved from the app here. You can add several at once.',
-  localNote:'Items marked “Local” are visible on this device only. To publish, put the files in the “galerija” folder.',
+  localNote:'Items marked “Local” are visible on this device only. To publish, put the files in the “galerija” folder.',openDir:'Open folder',
+  fileMode:'This page was opened as a file, so the browser does not allow reading the “galerija” folder automatically. Press “Open folder” and choose the “galerija” folder (subfolders are included), or run the page from a web server.',
   local:'Local',expand:'Enlarge',remove:'Remove',removed:'Removed',
   added:n=>n===1?'1 file added':n+' files added',dup:'This file is already added',
   bad:n=>'Not a recognised app HTML file: '+n,notHtml:'Only .html files are supported',confirm:'Remove this comparison from this device?',all:'All'}
@@ -209,16 +218,16 @@ function makeCard(item,isLocal){
 }
 const okHosted=()=>hosted.filter(x=>!x.failed);
 let activeGroup='';
-function updateCount(){const n=(activeGroup?0:local.length)+okHosted().filter(x=>!activeGroup||x.group===activeGroup).length;$('#count').textContent=n?T('count')(n):'';$('#note').classList.toggle('show',local.length>0&&!activeGroup)}
+function updateCount(){const n=local.filter(x=>!activeGroup||x.group===activeGroup).length+okHosted().filter(x=>!activeGroup||x.group===activeGroup).length;$('#count').textContent=n?T('count')(n):'';$('#note').classList.toggle('show',local.length>0)}
 function renderFilters(){
   const f=$('#filters');f.textContent='';
-  const gs=[...new Set(okHosted().map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const gs=[...new Set([...okHosted(),...local].map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   if(!gs.length){f.style.display='none';activeGroup='';return}
   if(activeGroup&&!gs.includes(activeGroup))activeGroup='';
   f.style.display='flex';
   const mk=(g,label,n)=>{const b=h('button','fchip'+(activeGroup===g?' on':''),{type:'button'});b.append(document.createTextNode(label),h('span','n',{textContent:n}));b.addEventListener('click',()=>{activeGroup=g;renderFilters();applyFilter();updateCount()});return b};
   f.append(mk('',T('all'),local.length+okHosted().length));
-  gs.forEach(g=>f.append(mk(g,prettyGroup(g),okHosted().filter(x=>x.group===g).length)));
+  gs.forEach(g=>f.append(mk(g,prettyGroup(g),okHosted().filter(x=>x.group===g).length+local.filter(x=>x.group===g).length)));
 }
 function applyFilter(){document.querySelectorAll('#grid .card').forEach(c=>{c.hidden=!!activeGroup&&(c.dataset.group||'')!==activeGroup})}
 const lazy='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lazy.unobserve(e.target);e.target._load&&e.target._load()}}),{rootMargin:'400px 0px'}):null;
@@ -242,10 +251,10 @@ function hostedCard(hx){
   c.dataset.group=hx.group;hx.card=c;return c;
 }
 function render(){
-  const g=$('#grid');g.textContent='';showGrpRow=okHosted().some(x=>x.group);
+  const g=$('#grid');g.textContent='';showGrpRow=[...okHosted(),...local].some(x=>x.group);
   if(!local.length&&!okHosted().length){const e=h('div','empty');e.innerHTML=ico('image')+'<h2 data-i18n="empty"></h2><p data-i18n="emptyText"></p>';e.addEventListener('click',()=>$('#file').click());g.append(e);applyLang();return}
   const frag=document.createDocumentFragment();
-  local.forEach(x=>{const c=makeCard(x,true);c.dataset.group='';frag.append(c)});
+  local.forEach(x=>{const c=makeCard(x,true);c.dataset.group=x.group||'';frag.append(c)});
   okHosted().forEach(hx=>frag.append(hostedCard(hx)));
   g.append(frag);applyFilter();applyLang();
 }
@@ -271,6 +280,7 @@ async function addFiles(files){
     let it=null;try{it=parseExport(await f.text(),f.name)}catch(e){}
     if(!it){bad.push(f.name);continue}
     const all=[...local,...hosted.map(x=>x.item).filter(Boolean)];if(all.some(x=>sig(x)===sig(it))){dup=true;continue}
+    const rp=(f.webkitRelativePath||'').split('/');it.group=rp.length>2?rp[1]:'';
     it.added=Date.now();const saved=await idb.add(it);if(saved){local.unshift(saved);ok++}
   }
   local.sort((a,b)=>(b.added||0)-(a.added||0));render();
@@ -278,6 +288,8 @@ async function addFiles(files){
   if(msg.length)toast(msg.join('. '),!ok);
 }
 $('#addBtn').addEventListener('click',()=>$('#file').click());
+$('#dirBtn').addEventListener('click',()=>$('#dir').click());
+$('#dir').addEventListener('change',e=>{addFiles([...e.target.files].filter(f=>/\.html?$/i.test(f.name)&&!/^index\.html?$/i.test(f.name)));e.target.value=''});
 $('#file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 let dragN=0;
 addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dragN++;$('#drop').classList.add('on')}});
@@ -324,7 +336,7 @@ async function loadHosted(){
 $('#langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;store.set('pf-lang',lang);applyLang();render()});
 $('#themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';store.set('pf-theme',theme);applyTheme()});
 (async()=>{
-  paintIcons();applyTheme();applyLang();
+  paintIcons();applyTheme();applyLang();$('#fileNote').classList.toggle('show',location.protocol==='file:');
   await idb.open();local=(await idb.all()).sort((a,b)=>(b.added||0)-(a.added||0));render();
   await loadHosted();render();
 })();

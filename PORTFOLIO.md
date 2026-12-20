@@ -2,13 +2,22 @@
 
 Lapa, kurā vienuviet redzami visi tavi saglabātie "Tad un Tagad" interaktīvie salīdzinājumi. Katrs ir kartīte ar savu slīdni, virsrakstu un datumiem. Faili var atrasties **mapē `galerija/` un jebkurā tās apakšmapē**, un galerija atrod tos visus.
 
-## 1. Ātri pamēģināt savā ierīcē (bez publicēšanas)
+## 1. Atvērt savā datorā vai telefonā (bez publicēšanas)
 
-1. Atver `portfolio.html` pārlūkā.
-2. Nospied **Pievienot** vai **ievelc** lapā vienu vai vairākus lietotnē saglabātos `.html` failus.
-3. Kartītes parādās uzreiz un **paliek pārlūkā** arī pēc lapas aizvēršanas.
+Ja `portfolio.html` atver ar dubultklikšķi (adrese sākas ar `file://`), pārlūks **neļauj lapai automātiski nolasīt mapi `galerija`**. Tā ir pārlūka drošības iespēja, kuru lapa nevar apiet. Tāpēc šajā režīmā lapa augšā parāda paziņojumu, un faili jāpievieno pašam:
 
-Šādi pievienotās kartītes ir atzīmētas ar zīmi **Lokāli**, un tās redz tikai tu, tikai šajā pārlūkā. Noņemt var ar miskastes pogu, un pats fails netiek dzēsts.
+- **Atvērt mapi:** nospied pogu un izvēlies mapi `galerija`. Visi `.html` faili tiek nolasīti, **arī no apakšmapēm**, un apakšmapju nosaukumi kļūst par kategorijām. Pēc jaunu failu ielikšanas mapē vienkārši nospied pogu vēlreiz: jau pievienotie netiks dublēti, pievienosies tikai jaunie. Darbojas Chrome, Edge, Firefox un Safari datorā.
+- **Pievienot** vai **ievilkt** atsevišķus failus lapā.
+
+Pievienotās kartītes **paliek pārlūkā** arī pēc lapas aizvēršanas, un tās ir atzīmētas ar zīmi **Lokāli**. Tās redzi tikai tu, tikai šajā pārlūkā. Noņemt var ar miskastes pogu, un pats fails netiek dzēsts. Faili ar identiskiem attēliem netiek pievienoti vairākas reizes.
+
+**Ja gribi, lai mape tiktu nolasīta automātiski arī datorā**, palaid lapu no vietējā servera. Mapē ar `portfolio.html` atver komandrindu un palaid:
+
+```
+python -m http.server 8000
+```
+
+(Windows var rakstīt arī `py -m http.server 8000`.) Pēc tam pārlūkā atver `http://localhost:8000/portfolio.html`. Tad mape `galerija/` un visas tās apakšmapes tiek nolasītas pašas. Šim vajag instalētu Python.
 
 ## 2. Publiskā galerija (redz visi)
 
@@ -50,7 +59,7 @@ tad-un-tagad/
 
 Faili `index.html` un `galerija.json` netiek rādīti kā kartītes.
 
-> ⚠️ Galerija ielādē failus ar `fetch`, tāpēc publiskā daļa strādā tikai tad, kad lapa ir atvērta no `https://…` adreses. Ja `portfolio.html` atver kā failu datorā (`file://…`), tiek rādīta tikai 1. daļa (poga "Pievienot").
+> ⚠️ Galerija ielādē failus ar `fetch`, tāpēc automātiskā nolasīšana strādā tikai tad, kad lapa ir atvērta no `https://…` vai `http://localhost…` adreses. Ja `portfolio.html` atver kā failu datorā (`file://…`), izmanto pogu **Atvērt mapi** (skat. 1. punktu).
 >
 > ⚠️ GitHub koks atjaunojas uzreiz, bet GitHub Pages publicēšana aizņem 1–2 minūtes. Šajā laikā jaunais fails galerijā vēl nav pieejams un netiek rādīts. Pēc lapas atjaunošanas tas parādīsies.
 >
