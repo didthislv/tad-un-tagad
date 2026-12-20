@@ -332,7 +332,7 @@
                 </ul>
             </div>
 
-            <div class="info-version">© didthis.lv 2026 v4.6</div>
+            <div class="info-version">© didthis.lv 2026 v4.7</div>
         </div>
     </div>
     
@@ -417,7 +417,7 @@
                 <button class="info-btn" onclick="openInfo()" title="Info"><i class="fa-solid fa-info"></i></button>
             </div>
             <div class="footer-row">
-                <span>© didthis.lv 2026 v4.6</span>
+                <span>© didthis.lv 2026 v4.7</span>
             </div>
         </footer>
     </div>
@@ -574,7 +574,7 @@
             const uTitle=document.getElementById('saveTitle').value.trim(),uThen=document.getElementById('saveThenDate').value.trim(),uNow=document.getElementById('saveNowDate').value.trim();
             const appTitle=lang==='lv'?'Tad un Tagad':'Then and Today';
             const title=uTitle?esc(uTitle):appTitle;
-            const res=110+(uTitle?80:0)+((uThen||uNow)?40:0);
+            const res=74+(uTitle?70:0)+((uThen||uNow)?32:0);
             const capHtml=uTitle?`<div class="cap">${esc(uTitle)}</div>`:'';
             const dtHtml=(uThen||uNow)?`<div class="dt">${uThen?`<div><span>${thenTxt}</span>${esc(uThen)}</div>`:''}${uNow?`<div class="r"><span>${nowTxt}</span>${esc(uNow)}</div>`:''}</div>`:'';
             const ratio=(i1.width/i1.height).toFixed(5);
@@ -583,10 +583,10 @@
 <html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--w:min(calc(100vw - 32px),calc((100vh - ${res}px)*${ratio}))}
-@supports (height:100dvh){:root{--w:min(calc(100vw - 32px),calc((100dvh - ${res}px)*${ratio}))}}
+:root{--w:min(calc(100vw - 24px),calc((100vh - ${res}px)*${ratio}))}
+@supports (height:100dvh){:root{--w:min(calc(100vw - 24px),calc((100dvh - ${res}px)*${ratio}))}}
 html,body{height:100%;background:#000}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,-apple-system,sans-serif;overflow:hidden}
 .frame{padding:2px;background:#fff}
 #c{position:relative;width:var(--w);aspect-ratio:${i1.width}/${i1.height};overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:none;cursor:ew-resize}
 #c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
@@ -632,6 +632,11 @@ raf=requestAnimationFrame(f);
 }
 r.addEventListener('input',function(){stop();set(parseFloat(r.value));});
 document.addEventListener('pointerdown',stop);document.addEventListener('keydown',stop);
+function fit(){var f=document.querySelector('.frame'),k=document.body.children,gap=parseFloat(getComputedStyle(document.body).rowGap)||0,R=${ratio},m=12,maxW=innerWidth-2*m-4,w=Math.min(maxW,(innerHeight-60)*R),it,i,total,over;
+function total_(){var s=0,n=0,j;for(j=0;j<k.length;j++){if(k[j].tagName==='SCRIPT')continue;n++;s+=k[j].offsetHeight;}return s+(n-1)*gap;}
+for(it=0;it<10;it++){document.documentElement.style.setProperty('--w',w+'px');total=total_();over=total-(innerHeight-16);
+if(over>1){w=Math.max(120,w-over*R-1);}else if(over<-6&&w<maxW-1){w=Math.min(maxW,w-over*R*0.9);}else break;}}
+addEventListener('resize',fit);addEventListener('orientationchange',fit);fit();
 set(50);
 window.addEventListener('load',function(){setTimeout(hint,500);});
 })();
@@ -655,19 +660,24 @@ window.addEventListener('load',function(){setTimeout(hint,500);});
             const thenTxt=t('save','then'),nowTxt=t('save','now');
             const uTitle=document.getElementById('saveTitle').value.trim(),uThen=document.getElementById('saveThenDate').value.trim(),uNow=document.getElementById('saveNowDate').value.trim();
             /* ---- parametri ---- */
-            const W=1080,MAXH=1350,M=40,FR=4,GAP=28,TFS=44,DFS=30,SLH=36;
+            const W_MAX=1080,MINW=640,MAXH=1350,M=20,FR=4,GAP=18,TFS=44,DFS=30,SLH=30;
             const HOLD0=800,SWEEP=3200,HOLD1=1000,HOLD2=600,TOTAL=HOLD0+SWEEP+HOLD1+SWEEP+HOLD2,FPS=30,BPS=8e6;
             /* ---- izkārtojums ---- */
             const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0.01;pointer-events:none';
             const ctx=cv.getContext('2d');
-            ctx.font=`600 ${TFS}px system-ui,-apple-system,sans-serif`;
-            const tLines=uTitle?wrapLines(ctx,uTitle,W-2*M,2):[];
-            const titleH=tLines.length?Math.round(tLines.length*TFS*1.3):0;
-            const hasDates=!!(uThen||uNow),datesH=hasDates?Math.round(DFS*1.3):0;
-            const fixed=M+(titleH?titleH+GAP:0)+2*FR+(hasDates?GAP+datesH:0)+GAP+SLH+M;
-            const ratio=i1.width/i1.height,maxW=W-2*M-2*FR;
-            let imgH=Math.min(Math.round(maxW/ratio),MAXH-fixed),imgW=Math.round(imgH*ratio);
-            if(imgW>maxW){imgW=maxW;imgH=Math.round(imgW/ratio);}
+            const hasDates=!!(uThen||uNow),datesH=hasDates?Math.round(DFS*1.3):0,ratio=i1.width/i1.height;
+            const layout=Wv=>{
+                ctx.font=`600 ${TFS}px system-ui,-apple-system,sans-serif`;
+                const tl=uTitle?wrapLines(ctx,uTitle,Wv-2*M,2):[];
+                const tH=tl.length?Math.round(tl.length*TFS*1.3):0;
+                const fx2=M+(tH?tH+GAP:0)+2*FR+(hasDates?GAP+datesH:0)+GAP+SLH+M,mw=Wv-2*M-2*FR;
+                let ih=Math.min(Math.round(mw/ratio),MAXH-fx2),iw=Math.round(ih*ratio);
+                if(iw>mw){iw=mw;ih=Math.round(iw/ratio);}
+                return{tl,tH,fixed:fx2,iw,ih,mw};
+            };
+            let W=W_MAX,L=layout(W);
+            if(L.iw<L.mw){W=Math.max(MINW,Math.ceil((L.iw+2*(M+FR))/2)*2);L=layout(W);}  /* augsts foto: kadru sašaurina, lai nebūtu sānu melno joslu */
+            const tLines=L.tl,titleH=L.tH,fixed=L.fixed,imgW=L.iw,imgH=L.ih;
             const H=Math.ceil((fixed+imgH)/2)*2;
             cv.width=W;cv.height=H;
             const fw=imgW+2*FR,fx=Math.round((W-fw)/2);
