@@ -11,6 +11,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🎚️ **Opacity control** - Adjust the transparency of the historical image (0-100%)
 - 🔍 **Zoom function** - Zoom in/out (1.0x-3.0x)
 - 📷 **Photo capture** - Capture the "now" photo in the same resolution as the historical image
+- 🖼️ **Photo from gallery** - Instead of the camera, pick the "Today" photo from the device; it is cropped to the same size as the historical photo
 - 🔄 **Comparison mode** - Interactive slider between the historical and new photo
 - 💾 **Save options** - Choose how to save the result: side by side (THEN | NOW), stacked (THEN above NOW), or the "Today" image only. The "THEN" / "NOW" labels can be switched off
 - 🎞️ **Interactive export** - Save a single self-contained HTML file with a draggable then/now slider, like the Compare mode, with an optional title and the dates when the "Then" and "Today" photos were taken
@@ -65,7 +66,7 @@ This application is created for personal use.
 
 ---
 
-© didthis.lv 2026 v4.7
+© didthis.lv 2026 v4.8
 
 ---
 
@@ -86,6 +87,7 @@ https://didthislv.github.io/tad-un-tagad/
 - 🎚️ **Caurspīdīguma kontrole** - Regulē vēsturiskā attēla pārredzamību (0-100%)
 - 🔍 **Zoom funkcija** - Tuvināšana/tālināšana (1.0x-3.0x)
 - 📷 **Foto uzņemšana** - Uzņem "tagad" attēlu tādā pašā izšķirtspējā kā vēsturiskais
+- 🖼️ **Foto no galerijas** - Tagadnes foto var izvēlēties no ierīces, nevis uzņemt ar kameru; tas tiek apgriezts tādā pašā izmērā kā vēsturiskais foto
 - 🔄 **Salīdzināšanas režīms** - Interaktīvs slaideris starp vēsturisko un jauno foto
 - 💾 **Saglabāšanas izvēle** - Izvēlies, kā saglabāt rezultātu: blakus (TAD | TAGAD), viens virs otra (TAD augšā, TAGAD apakšā) vai tikai "Tagad" attēlu. Uzrakstus "TAD" un "TAGAD" var izslēgt
 - 🎞️ **Interaktīvais eksports** - Saglabā vienu pašpietiekamu HTML failu ar bīdāmu tad/tagad slīdni, kā režīmā "Salīdzināt", ar neobligātu aprakstu un datumiem, kad uzņemti "Tad" un "Tagad" foto
@@ -140,4 +142,4 @@ Aplikācija izmanto modernu dizainu ar:
 
 ---
 
-© didthis.lv 2026 v4.7
+© didthis.lv 2026 v4.8
